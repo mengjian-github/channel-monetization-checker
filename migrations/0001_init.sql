@@ -1,4 +1,5 @@
--- Channel Monetization Checker: site tables (orders, plans, saved channels, alerts, contact, events)
+-- Channel Monetization Checker: site tables (sessions, orders, plans, channels,
+-- snapshots, alerts, usage, contact, events, webhooks).
 
 CREATE TABLE IF NOT EXISTS shipsite_sessions (
   id TEXT PRIMARY KEY,
@@ -57,36 +58,54 @@ CREATE INDEX IF NOT EXISTS idx_plans_user ON plans(user_id);
 
 CREATE TABLE IF NOT EXISTS channels (
   id TEXT PRIMARY KEY,
-  user_id TEXT NOT NULL,
-  handle TEXT,
-  name TEXT,
-  created_at TEXT NOT NULL,
+  subscriber_id TEXT NOT NULL,
+  label TEXT NOT NULL,
+  subscribers INTEGER NOT NULL DEFAULT 0,
+  watch_hours REAL NOT NULL DEFAULT 0,
+  shorts_views INTEGER NOT NULL DEFAULT 0,
+  public_uploads_90d INTEGER NOT NULL DEFAULT 0,
   updated_at TEXT NOT NULL
 );
-CREATE INDEX IF NOT EXISTS idx_channels_user ON channels(user_id);
+CREATE INDEX IF NOT EXISTS idx_channels_subscriber ON channels(subscriber_id);
 
-CREATE TABLE IF NOT EXISTS channel_snapshots (
+CREATE TABLE IF NOT EXISTS snapshots (
   id TEXT PRIMARY KEY,
   channel_id TEXT NOT NULL,
+  subscriber_id TEXT NOT NULL,
+  taken_at TEXT NOT NULL,
   subscribers INTEGER NOT NULL DEFAULT 0,
-  uploads_90d INTEGER NOT NULL DEFAULT 0,
-  watch_hours_12m REAL NOT NULL DEFAULT 0,
-  shorts_views_90d INTEGER NOT NULL DEFAULT 0,
-  weekly_sub_growth REAL NOT NULL DEFAULT 0,
-  created_at TEXT NOT NULL
+  watch_hours REAL NOT NULL DEFAULT 0,
+  shorts_views INTEGER NOT NULL DEFAULT 0,
+  public_uploads_90d INTEGER NOT NULL DEFAULT 0,
+  fan_funding_pass INTEGER,
+  ads_pass_2027 INTEGER,
+  gap_subscribers INTEGER,
+  gap_watch_hours REAL,
+  projected_date TEXT,
+  not_evaluated TEXT
 );
-CREATE INDEX IF NOT EXISTS idx_snapshots_channel ON channel_snapshots(channel_id, created_at);
+CREATE INDEX IF NOT EXISTS idx_snapshots_channel ON snapshots(channel_id, taken_at);
+CREATE INDEX IF NOT EXISTS idx_snapshots_subscriber ON snapshots(subscriber_id);
 
-CREATE TABLE IF NOT EXISTS channel_alerts (
+CREATE TABLE IF NOT EXISTS alerts (
   id TEXT PRIMARY KEY,
-  user_id TEXT NOT NULL,
   channel_id TEXT NOT NULL,
-  metric TEXT NOT NULL,
-  threshold REAL NOT NULL,
-  email TEXT,
+  subscriber_id TEXT NOT NULL,
+  threshold_pct INTEGER NOT NULL,
+  target TEXT NOT NULL,
+  status TEXT NOT NULL DEFAULT 'active',
   created_at TEXT NOT NULL
 );
-CREATE INDEX IF NOT EXISTS idx_alerts_user ON channel_alerts(user_id);
+CREATE INDEX IF NOT EXISTS idx_alerts_subscriber ON alerts(subscriber_id);
+CREATE INDEX IF NOT EXISTS idx_alerts_channel ON alerts(channel_id);
+
+CREATE TABLE IF NOT EXISTS alert_sends (
+  id TEXT PRIMARY KEY,
+  alert_id TEXT NOT NULL,
+  sent_at TEXT NOT NULL,
+  dedupe_key TEXT UNIQUE
+);
+CREATE INDEX IF NOT EXISTS idx_alert_sends_alert ON alert_sends(alert_id);
 
 CREATE TABLE IF NOT EXISTS shipsite_usage (
   subject TEXT NOT NULL,
@@ -98,10 +117,8 @@ CREATE TABLE IF NOT EXISTS shipsite_usage (
 
 CREATE TABLE IF NOT EXISTS shipsite_contact_messages (
   id TEXT PRIMARY KEY,
-  name TEXT,
-  email TEXT NOT NULL,
-  message TEXT NOT NULL,
   path TEXT,
+  payload TEXT NOT NULL,
   created_at TEXT NOT NULL
 );
 

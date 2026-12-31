@@ -21,6 +21,7 @@ binding = "CF_VERSION_METADATA"
 [vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-8384d172-ec2-channel-monetiz.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
+SHIPSITE_PROJECT_ID = "prj_8384d172-ec2"
 
 [env.preview]
 name = "channel-monetization-checker-preview"
@@ -41,6 +42,7 @@ binding = "CF_VERSION_METADATA"
 [env.preview.vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-8384d172-ec2-channel-monetiz.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "preview"
+SHIPSITE_PROJECT_ID = "prj_8384d172-ec2"
 
 [env.production]
 name = "channel-monetization-checker"
@@ -59,5 +61,6 @@ enabled = true
 binding = "CF_VERSION_METADATA"
 
 [env.production.vars]
-NEXT_PUBLIC_SITE_URL = "https://prj-8384d172-ec2-channel-monetiz.shipsite-preview.dev"
+NEXT_PUBLIC_SITE_URL = "https://channelmonetizationchecker.org"
 SHIPSITE_ENVIRONMENT = "production"
+SHIPSITE_PROJECT_ID = "prj_8384d172-ec2"

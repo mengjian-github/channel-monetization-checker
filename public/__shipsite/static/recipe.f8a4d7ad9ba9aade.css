@@ -1,0 +1,56 @@
+:root{--background:#F3C53B;--surface:#FFFFFF;--surface-alt:#FBEFC4;--text:#17181C;--accent:#17181C;--on-accent:#F3C53B;--secondary:#0E6B45;--line:#17181C;--radius:14px;--radius-sm:9px;--radius-fig:12px;--display:'Big Shoulders Display','Arial Narrow',sans-serif;--body:'Barlow','Helvetica Neue',Arial,sans-serif}
+html{background:var(--background)}
+body{background:var(--background);color:var(--text);font-family:var(--body);font-size:17px;line-height:1.62;-webkit-font-smoothing:antialiased}
+h1,h2{font-family:var(--display);font-weight:700;letter-spacing:-0.01em;line-height:1.02;color:var(--text);text-wrap:balance}
+h1{font-size:clamp(34px,4.4vw,54px)}
+h2{font-size:clamp(26px,2.4vw,34px)}
+h3{font-family:var(--body);font-weight:600;font-size:19px;line-height:1.32;letter-spacing:0}
+p{text-wrap:pretty;font-size:17px}
+a{color:var(--text);text-decoration-thickness:2px;text-underline-offset:3px}
+a:hover{text-decoration-thickness:3px}
+:focus-visible{outline:3px solid var(--text);outline-offset:2px;border-radius:2px}
+.ss-hero{background:var(--background)}
+.ss-hero-intro p{font-size:18px;line-height:1.6}
+.ss-tool{background:var(--surface);border:2px solid var(--line);border-radius:var(--radius)}
+.ss-field-label{font-weight:600;font-size:15px;letter-spacing:0}
+.ss-field-control input,.ss-field-control select{background:var(--surface);color:var(--text);border:2px solid var(--line);border-radius:var(--radius-sm);min-height:48px;padding:0 12px;font:600 17px var(--body);font-variant-numeric:tabular-nums}
+.ss-field-control input::placeholder{color:#6E6A5E}
+.ss-field-control input:hover,.ss-field-control select:hover{background:#FDF8E8;border-color:#000000}
+.ss-field-control input:focus-visible,.ss-field-control select:focus-visible{outline:3px solid var(--text);outline-offset:2px}
+.ss-primary{background:var(--accent);color:var(--on-accent);border:2px solid var(--accent);border-radius:var(--radius-sm);min-height:52px;padding:0 26px;font:700 17px var(--body);cursor:pointer;transition:background 160ms cubic-bezier(0.2,0.7,0.2,1),transform 120ms ease}
+.ss-primary:hover{background:#000000;border-color:#000000}
+.ss-primary:active{transform:translateY(1px)}
+.ss-primary[aria-disabled='true']{background:#5A564C;border-color:#5A564C;color:#F3EAD0;cursor:not-allowed}
+.ss-secondary{background:var(--surface);color:var(--text);border:2px solid var(--line);border-radius:var(--radius-sm);min-height:46px;padding:0 18px;font:600 16px var(--body);cursor:pointer}
+.ss-secondary:hover{background:var(--surface-alt)}
+.ss-tool-more summary{min-height:44px;display:flex;align-items:center;font-weight:600;cursor:pointer}
+.ss-section{background:var(--surface)}
+.ss-band{background:var(--surface-alt)}
+.ypp-result{border-top:2px solid var(--line)}
+.ypp-door{background:var(--surface-alt);border-radius:var(--radius-fig)}
+.ypp-verdict{font-family:var(--display);font-weight:700;font-size:34px;line-height:1;letter-spacing:-0.01em}
+.ypp-verdict[data-v='pass']{color:var(--secondary)}
+.ypp-verdict[data-v='fail']{color:var(--text)}
+.ypp-verdict[data-v='unknown']{color:#5A564C}
+.ypp-gap{font-weight:600;font-variant-numeric:tabular-nums}
+.ypp-bar-track{fill:var(--surface);stroke:var(--text);stroke-width:2}
+.ypp-bar-fill{fill:var(--text)}
+.ypp-bar-gap{fill:var(--background)}
+.ypp-bar-tick{stroke:var(--text);stroke-width:2}
+.ypp-date{font-weight:600}
+table{border-collapse:collapse;font-variant-numeric:tabular-nums}
+th{font-family:var(--body);font-weight:600;text-align:left;border-bottom:2px solid var(--line);padding:10px 12px}
+td{padding:10px 12px;vertical-align:top}
+tbody tr:nth-child(even){background:var(--surface-alt)}
+details{background:transparent;border:0}
+details summary{min-height:48px;display:flex;align-items:center;cursor:pointer;font-weight:600;font-size:19px}
+details>*:not(summary){font-size:17px;line-height:1.62}
+.ypp-closing{background:var(--text);color:#F3EAD0;border-radius:var(--radius)}
+.ypp-closing a{color:var(--on-accent);text-decoration-thickness:2px}
+.ypp-closing a:hover{color:#FFFFFF}
+.ss-footer{background:var(--text);color:#F3EAD0}
+.ss-footer a{color:#F3EAD0}
+figure{margin:0}
+figure img{border-radius:var(--radius-fig)}
+img,svg{max-width:100%;height:auto}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}

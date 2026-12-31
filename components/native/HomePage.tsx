@@ -2,7 +2,7 @@ import React from "react";
 import config from "@/lib/site-config.json";
 import home from "@/content/home.json";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
-import { SectionBlock, type RichSection } from "./rich";
+import { SectionBlock, type RichFaq, type RichSection } from "./rich";
 import { YppTool } from "./YppTool";
 import { uiStringsFor } from "@/lib/ui-strings";
 
@@ -21,6 +21,7 @@ export default function HomePage() {
     heroText?: string;
     ctas?: { label: string; href: string; primary?: boolean }[];
     sections?: RichSection[];
+    faq?: RichFaq[];
   };
   const cfg = config as unknown as Record<string, unknown>;
   const t = uiStringsFor("en");
@@ -33,7 +34,7 @@ export default function HomePage() {
       <a className="ss-skip" href="#main">
         {t.skipToContent}
       </a>
-      <SiteHeader config={cfg} route="/" />
+      <SiteHeader config={cfg as never} route="/" />
       <main id="main">
         <section className="home-hero" aria-labelledby="home-h1">
           <div className="home-hero-inner">
@@ -43,32 +44,30 @@ export default function HomePage() {
         </section>
 
         {sections.map((s, i) => (
-          <SectionBlock key={s.id ?? i} section={s} tone={TONES[s.id ?? ""] ?? (i % 2 === 0 ? "white" : "band")} />
+          <SectionBlock
+            key={s.id ?? i}
+            section={s}
+            tone={TONES[s.id ?? ""] ?? (i % 2 === 0 ? "white" : "band")}
+            faq={s.id === "faq" ? c.faq : undefined}
+          />
         ))}
 
         <section className="cmc-closing">
           <div className="cmc-closing-inner">
-            <p>The bar doubles on 1 February 2027. Check where your channel stands today.</p>
             <div className="cmc-closing-actions">
               <a className="ss-primary" href="#check">
                 {check.label}
               </a>
-            </div>
-          </div>
-        </section>
-        {secondary ? (
-          <section className="cmc-section ss-section">
-            <div className="cmc-inner">
-              <p className="cmc-cta-row">
+              {secondary ? (
                 <a className="ss-secondary" href={secondary.href}>
                   {secondary.label}
                 </a>
-              </p>
+              ) : null}
             </div>
-          </section>
-        ) : null}
+          </div>
+        </section>
       </main>
-      <SiteFooter config={cfg} />
+      <SiteFooter config={cfg as never} />
     </>
   );
 }

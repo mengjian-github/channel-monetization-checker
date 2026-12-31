@@ -49,6 +49,7 @@
       "table": {
         "caption": "Plan comparison",
         "columns": [
+          "Plan",
           "Tracker",
           "Pro"
         ],
@@ -56,7 +57,8 @@
           {
             "cells": [
               "Saved channels",
-              "10"
+              "10",
+              "50"
             ],
             "status": "working",
             "recordKey": "tier-comparison-channels",
@@ -69,7 +71,8 @@
           {
             "cells": [
               "Checks a month",
-              "No cap"
+              "Daily per saved channel",
+              "Daily per saved channel"
             ],
             "status": "working",
             "recordKey": "tier-comparison-checks",
@@ -82,7 +85,8 @@
           {
             "cells": [
               "History kept",
-              "365 days"
+              "365 days",
+              "1,095 days"
             ],
             "status": "working",
             "recordKey": "tier-comparison-history",
@@ -95,7 +99,8 @@
           {
             "cells": [
               "Email alerts a month",
-              "10"
+              "10",
+              "100"
             ],
             "status": "working",
             "recordKey": "tier-comparison-alerts",

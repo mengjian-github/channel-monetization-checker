@@ -106,10 +106,12 @@ export function SectionBlock({
   section,
   tone = "band",
   headingLevel = 2,
+  faq,
 }: {
   section: RichSection;
   tone?: "band" | "white" | "yellow";
   headingLevel?: 2 | 3;
+  faq?: RichFaq[];
 }) {
   const cls =
     tone === "white" ? "cmc-section ss-section" : tone === "yellow" ? "cmc-section" : "cmc-section ss-band";
@@ -145,6 +147,7 @@ export function SectionBlock({
         ) : null}
         {section.table ? <RichTableBlock table={section.table} /> : null}
         {section.faq ? <RichFaqBlock faq={section.faq} /> : null}
+        {faq?.length ? <RichFaqBlock faq={faq} /> : null}
         {section.cta?.href ? (
           <p className="cmc-cta-row">
             <a className="ss-secondary" href={section.cta.href}>

@@ -5,12 +5,12 @@ import {
   wantsHtml,
   readSession,
   activePlanFor,
+  baseTier,
   limitsFor,
   readUsage,
   bumpUsage,
   recordEvent,
   randomId,
-  sha256Hex,
 } from "./shared.mjs";
 import { handlePayRequest } from "./pay.mjs";
 
@@ -53,40 +53,41 @@ function numberField(body, key, { integer = false, max = 1e12 } = {}) {
   return integer ? Math.round(value) : value;
 }
 
-function parseNumbers(body) {
-  const subscribers = numberField(body, "subscribers", { integer: true, max: 1e9 });
-  const uploads = numberField(body, "uploads_90d", { integer: true, max: 1e7 });
-  const watchHours = numberField(body, "watch_hours_12m", { max: 1e10 });
-  const shortsViews = numberField(body, "shorts_views_90d", { integer: true, max: 1e11 });
-  const growth = numberField(body, "weekly_sub_growth", { max: 1e7 }) ?? 0;
-  if (subscribers === null) return { error: "subscribers" };
-  if (uploads === null) return { error: "uploads_90d" };
-  if (watchHours === null) return { error: "watch_hours_12m" };
-  if (shortsViews === null) return { error: "shorts_views_90d" };
-  return { subscribers, uploads_90d: uploads, watch_hours_12m: watchHours, shorts_views_90d: shortsViews, weekly_sub_growth: growth };
+function boolField(body, key) {
+  const raw = body[key];
+  if (raw === undefined || raw === null) return null;
+  if (typeof raw === "boolean") return raw;
+  if (raw === "true" || raw === 1 || raw === "1") return true;
+  if (raw === "false" || raw === 0 || raw === "0") return false;
+  return null;
 }
 
-function shapeSnapshot(row) {
+function parseNumbers(body) {
+  const subscribers = numberField(body, "subscribers", { integer: true, max: 1e10 });
+  const watchHours = numberField(body, "watch_hours", { max: 1e12 });
+  const shortsViews = numberField(body, "shorts_views", { integer: true, max: 1e13 });
+  const publicUploads = numberField(body, "public_uploads_90d", { integer: true, max: 1e7 });
+  if (subscribers === null) return { error: "subscribers" };
+  if (watchHours === null) return { error: "watch_hours" };
+  if (shortsViews === null) return { error: "shorts_views" };
+  if (publicUploads === null) return { error: "public_uploads_90d" };
   return {
-    id: row.id,
-    channel_id: row.channel_id,
-    subscribers: row.subscribers,
-    uploads_90d: row.uploads_90d,
-    watch_hours_12m: row.watch_hours_12m,
-    shorts_views_90d: row.shorts_views_90d,
-    weekly_sub_growth: row.weekly_sub_growth,
-    created_at: row.created_at,
+    subscribers,
+    watch_hours: watchHours,
+    shorts_views: shortsViews,
+    public_uploads_90d: publicUploads,
   };
 }
 
-function shapeChannel(row, latest) {
+function shapeChannel(row) {
   return {
     id: row.id,
-    handle: row.handle || null,
-    name: row.name || null,
-    created_at: row.created_at,
+    label: row.label || "",
+    subscribers: row.subscribers ?? 0,
+    watch_hours: row.watch_hours ?? 0,
+    shorts_views: row.shorts_views ?? 0,
+    public_uploads_90d: row.public_uploads_90d ?? 0,
     updated_at: row.updated_at,
-    latest: latest ? shapeSnapshot(latest) : null,
   };
 }
 
@@ -95,179 +96,191 @@ function csvCell(value) {
   return /[",\n\r]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
 }
 
-async function handleChannels(request, env, seg, url) {
+function upgradeHint(planTier) {
+  return planTier === "free"
+    ? "The free plan saves 1 channel; Tracker saves 10 and Pro saves 50. Upgrade: /pricing/"
+    : "This plan's limit is reached. Upgrade: /pricing/";
+}
+
+async function ownedChannel(env, subscriberId, channelId) {
+  const row = await env.DB.prepare("SELECT * FROM channels WHERE id=? AND subscriber_id=? LIMIT 1")
+    .bind(channelId, subscriberId)
+    .first();
+  return row || null;
+}
+
+function windowMonthsFor(tier) {
+  if (tier === "pro") return 36;
+  if (tier === "tracker") return 12;
+  return 0;
+}
+
+async function handleChannels(request, env, seg) {
+  if (!env.DB) return json({ error: "server_not_ready" }, 503);
   const session = await readSession(request, env);
-  if (!session) {
-    return json({ error: "not_signed_in" }, 401);
-  }
-  const userId = "usr_" + session.user_sub;
+  if (!session) return json({ error: "not_signed_in" }, 401);
+  const subscriberId = session.user_sub;
   const plan = await activePlanFor(env, session);
+  const tier = baseTier(plan.tierId);
   const limits = limitsFor(plan.tierId);
 
+  // /api/channels
   if (seg.length === 1) {
     if (request.method === "GET") {
-      const { results } = await env.DB.prepare("SELECT * FROM channels WHERE user_id=? ORDER BY updated_at DESC LIMIT 100")
-        .bind(userId)
+      const { results } = await env.DB.prepare(
+        "SELECT * FROM channels WHERE subscriber_id=? ORDER BY updated_at DESC LIMIT 200",
+      )
+        .bind(subscriberId)
         .all();
-      const channels = [];
-      for (const row of results || []) {
-        const latest = await env.DB.prepare(
-          "SELECT * FROM channel_snapshots WHERE channel_id=? ORDER BY created_at DESC LIMIT 1",
-        )
-          .bind(row.id)
-          .first();
-        channels.push(shapeChannel(row, latest));
-      }
-      return json({ channels, plan: plan.tierId, limits });
+      return json({ tier, channels: (results || []).map(shapeChannel) });
     }
     if (request.method === "POST") {
-      if (rateLimited(request, "channels_write", 40)) return json({ error: "rate_limited" }, 429);
+      if (rateLimited(request, "channels_create", 30)) return json({ error: "rate_limited" }, 429);
       const body = await readJson(request);
-      if (!body) return json({ error: "invalid_json" }, 400);
-      const nums = parseNumbers(body);
-      if (nums.error) return json({ error: "invalid_input", field: nums.error }, 400);
-      const countRow = await env.DB.prepare("SELECT COUNT(*) AS n FROM channels WHERE user_id=?").bind(userId).first();
-      const count = countRow?.n ?? 0;
-      if (count >= limits.channels) {
-        return json(
-          { error: "limit_reached", feature: "channels", limit: { free: limits.channels, unit: "saved channels" } },
-          402,
-        );
+      if (!body) return json({ error: "invalid_input", field: "body" }, 400);
+      const numbers = parseNumbers(body);
+      if (numbers.error) return json({ error: "invalid_input", field: numbers.error }, 400);
+      const label = typeof body.label === "string" ? body.label.trim() : "";
+      if (!label || label.length > 120) return json({ error: "invalid_input", field: "label" }, 400);
+      const row = await env.DB.prepare("SELECT COUNT(*) AS n FROM channels WHERE subscriber_id=?")
+        .bind(subscriberId)
+        .first();
+      const saved = Number(row?.n || 0);
+      if (saved >= limits.channels) {
+        return json({ error: "tier_limit", detail: upgradeHint(tier), limit: limits.channels, saved }, 402);
       }
-      const now = new Date().toISOString();
       const id = randomId("ch_");
-      const handle = typeof body.handle === "string" ? body.handle.trim().replace(/^.*@/, "@").slice(0, 80) : null;
-      const name = typeof body.name === "string" ? body.name.trim().slice(0, 160) : null;
-      await env.DB.prepare("INSERT INTO channels(id,user_id,handle,name,created_at,updated_at) VALUES(?,?,?,?,?,?)")
-        .bind(id, userId, handle || null, name || null, now, now)
-        .run();
+      const now = new Date().toISOString();
       await env.DB.prepare(
-        "INSERT INTO channel_snapshots(id,channel_id,subscribers,uploads_90d,watch_hours_12m,shorts_views_90d,weekly_sub_growth,created_at) VALUES(?,?,?,?,?,?,?,?)",
+        "INSERT INTO channels(id, subscriber_id, label, subscribers, watch_hours, shorts_views, public_uploads_90d, updated_at) VALUES(?,?,?,?,?,?,?,?)",
       )
-        .bind(randomId("snap_"), id, nums.subscribers, nums.uploads_90d, nums.watch_hours_12m, nums.shorts_views_90d, nums.weekly_sub_growth, now)
+        .bind(id, subscriberId, label, numbers.subscribers, numbers.watch_hours, numbers.shorts_views, numbers.public_uploads_90d, now)
         .run();
-      const row = await env.DB.prepare("SELECT * FROM channels WHERE id=?").bind(id).first();
-      const latest = await env.DB.prepare("SELECT * FROM channel_snapshots WHERE channel_id=? ORDER BY created_at DESC LIMIT 1")
-        .bind(id)
-        .first();
-      return json({ channel: shapeChannel(row, latest) }, 201);
+      return json({ id, tier, saved_count: saved + 1 }, 200);
     }
     return json({ error: "method_not_allowed" }, 405);
   }
 
-  const id = seg[1];
-  const channel = await env.DB.prepare("SELECT * FROM channels WHERE id=? AND user_id=?").bind(id, userId).first();
-  if (!channel) return json({ error: "channel_not_found" }, 404);
+  const channelId = seg[1];
+  const action = seg[2];
 
-  if (seg.length === 2) {
-    if (request.method === "GET") {
-      const latest = await env.DB.prepare("SELECT * FROM channel_snapshots WHERE channel_id=? ORDER BY created_at DESC LIMIT 1")
-        .bind(id)
-        .first();
-      return json({ channel: shapeChannel(channel, latest), limits });
-    }
-    if (request.method === "DELETE") {
-      await env.DB.prepare("DELETE FROM channel_snapshots WHERE channel_id=?").bind(id).run();
-      await env.DB.prepare("DELETE FROM channel_alerts WHERE channel_id=?").bind(id).run();
-      await env.DB.prepare("DELETE FROM channels WHERE id=?").bind(id).run();
-      return json({ ok: true });
-    }
-    return json({ error: "method_not_allowed" }, 405);
-  }
-
-  if (seg[2] === "snapshots" && request.method === "POST") {
-    if (rateLimited(request, "snapshots_write", 60)) return json({ error: "rate_limited" }, 429);
+  if (seg.length === 3 && action === "snapshots") {
+    if (request.method !== "POST") return json({ error: "method_not_allowed" }, 405);
+    if (rateLimited(request, "snapshots_create", 60)) return json({ error: "rate_limited" }, 429);
     const body = await readJson(request);
-    if (!body) return json({ error: "invalid_json" }, 400);
-    const nums = parseNumbers(body);
-    if (nums.error) return json({ error: "invalid_input", field: nums.error }, 400);
-    const monthStart = new Date();
-    monthStart.setUTCDate(1);
-    monthStart.setUTCHours(0, 0, 0, 0);
-    const usedRow = await env.DB.prepare(
-      "SELECT COUNT(*) AS n FROM channel_snapshots s JOIN channels c ON c.id=s.channel_id WHERE c.user_id=? AND s.created_at>=?",
-    )
-      .bind(userId, monthStart.toISOString())
-      .first();
-    const used = usedRow?.n ?? 0;
-    if (used >= limits.recalculations_per_month) {
-      return json(
-        {
-          error: "limit_reached",
-          feature: "recalculations",
-          limit: { free: limits.recalculations_per_month, unit: "recalculations per month" },
-        },
-        402,
-      );
-    }
-    const now = new Date().toISOString();
-    const snapId = randomId("snap_");
+    if (!body) return json({ error: "invalid_input", field: "body" }, 400);
+    const channel = await ownedChannel(env, subscriberId, channelId);
+    if (!channel) return json({ error: "channel_not_found" }, 404);
+    const numbers = parseNumbers(body);
+    if (numbers.error) return json({ error: "invalid_input", field: numbers.error }, 400);
+    const fanPass = boolField(body, "fan_funding_pass");
+    const adsPass = boolField(body, "ads_pass_2027");
+    const gapSubs = numberField(body, "gap_subscribers", { integer: true, max: 1e10 });
+    const gapHours = numberField(body, "gap_watch_hours", { max: 1e12 });
+    const projected = typeof body.projected_date === "string" ? body.projected_date.slice(0, 32) : null;
+    const notEvaluated = Array.isArray(body.not_evaluated)
+      ? body.not_evaluated.map(String).join(",").slice(0, 200)
+      : typeof body.not_evaluated === "string"
+        ? body.not_evaluated.slice(0, 200)
+        : null;
+    const id = randomId("snap_");
+    const takenAt = new Date().toISOString();
     await env.DB.prepare(
-      "INSERT INTO channel_snapshots(id,channel_id,subscribers,uploads_90d,watch_hours_12m,shorts_views_90d,weekly_sub_growth,created_at) VALUES(?,?,?,?,?,?,?,?)",
+      "INSERT INTO snapshots(id, channel_id, subscriber_id, taken_at, subscribers, watch_hours, shorts_views, public_uploads_90d, fan_funding_pass, ads_pass_2027, gap_subscribers, gap_watch_hours, projected_date, not_evaluated) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
     )
-      .bind(snapId, id, nums.subscribers, nums.uploads_90d, nums.watch_hours_12m, nums.shorts_views_90d, nums.weekly_sub_growth, now)
+      .bind(
+        id,
+        channelId,
+        subscriberId,
+        takenAt,
+        numbers.subscribers,
+        numbers.watch_hours,
+        numbers.shorts_views,
+        numbers.public_uploads_90d,
+        fanPass === null ? null : fanPass ? 1 : 0,
+        adsPass === null ? null : adsPass ? 1 : 0,
+        gapSubs,
+        gapHours,
+        projected,
+        notEvaluated,
+      )
       .run();
-    await env.DB.prepare("UPDATE channels SET updated_at=? WHERE id=?").bind(now, id).run();
-    const snap = await env.DB.prepare("SELECT * FROM channel_snapshots WHERE id=?").bind(snapId).first();
-    return json({ snapshot: shapeSnapshot(snap) }, 201);
-  }
-
-  if (seg[2] === "history" && request.method === "GET") {
-    const cutoff = new Date(Date.now() - limits.history_days * 86400000).toISOString();
-    const { results } = await env.DB.prepare(
-      "SELECT * FROM channel_snapshots WHERE channel_id=? AND created_at>=? ORDER BY created_at DESC LIMIT 200",
+    await env.DB.prepare(
+      "UPDATE channels SET subscribers=?, watch_hours=?, shorts_views=?, public_uploads_90d=?, updated_at=? WHERE id=? AND subscriber_id=?",
     )
-      .bind(id, cutoff)
-      .all();
-    const snapshots = (results || []).map(shapeSnapshot);
-    return json({ channel: shapeChannel(channel, snapshots[0] || null), snapshots, limits });
+      .bind(numbers.subscribers, numbers.watch_hours, numbers.shorts_views, numbers.public_uploads_90d, takenAt, channelId, subscriberId)
+      .run();
+    return json({ snapshot_id: id, taken_at: takenAt }, 200);
   }
 
-  if (seg[2] === "export.csv" && request.method === "GET") {
-    if (limits.csv_exports_per_month <= 0) {
-      return json(
-        {
-          error: "plan_required",
-          feature: "csv_export",
-          limit: { free: 0, paid: limitsFor("pro").csv_exports_per_month, unit: "CSV exports per month" },
-        },
-        402,
-      );
+  if (seg.length === 3 && action === "history") {
+    if (request.method !== "GET") return json({ error: "method_not_allowed" }, 405);
+    const channel = await ownedChannel(env, subscriberId, channelId);
+    if (!channel) return json({ error: "channel_not_found" }, 404);
+    const windowMonths = windowMonthsFor(tier);
+    if (windowMonths === 0) {
+      return json({ error: "tier_forbidden", detail: "History is kept for 12 months on Tracker and 36 months on Pro.", window_months: 0 }, 403);
     }
-    const used = await readUsage(env, userId, "csv_exports");
+    const url = new URL(request.url);
+    const sinceParam = url.searchParams.get("since");
+    let since = new Date(Date.now() - windowMonths * 31 * 24 * 60 * 60 * 1000).toISOString();
+    const floor = since;
+    if (sinceParam) {
+      const parsed = Date.parse(sinceParam);
+      if (Number.isFinite(parsed)) {
+        const requested = new Date(parsed).toISOString();
+        since = requested > floor ? requested : floor;
+      }
+    }
+    const { results } = await env.DB.prepare(
+      "SELECT taken_at, subscribers, watch_hours, gap_subscribers FROM snapshots WHERE channel_id=? AND subscriber_id=? AND taken_at>=? ORDER BY taken_at ASC LIMIT 1000",
+    )
+      .bind(channelId, subscriberId, since)
+      .all();
+    return json({
+      channel_id: channelId,
+      window_months: windowMonths,
+      snapshots: (results || []).map((r) => ({
+        taken_at: r.taken_at,
+        subscribers: r.subscribers,
+        watch_hours: r.watch_hours,
+        gap_subscribers: r.gap_subscribers ?? null,
+      })),
+    });
+  }
+
+  if (seg.length === 3 && action === "export.csv") {
+    if (request.method !== "GET") return json({ error: "method_not_allowed" }, 405);
+    const channel = await ownedChannel(env, subscriberId, channelId);
+    if (!channel) return json({ error: "channel_not_found" }, 404);
+    if (tier !== "pro" && tier !== "tracker") {
+      return json({ error: "tier_forbidden", detail: "CSV export is a Pro feature: 30 exports a month." }, 403);
+    }
+    if (tier !== "pro") {
+      return json({ error: "tier_forbidden", detail: "CSV export is a Pro feature: 30 exports a month." }, 403);
+    }
+    const used = await readUsage(env, subscriberId, "csv_export");
     if (used >= limits.csv_exports_per_month) {
-      return json(
-        {
-          error: "limit_reached",
-          feature: "csv_export",
-          limit: { free: limitsFor("free").csv_exports_per_month, paid: limits.csv_exports_per_month, used, unit: "CSV exports per month" },
-        },
-        402,
-      );
+      return json({ error: "limit_reached", detail: "30 CSV exports a month on Pro.", limit: limits.csv_exports_per_month }, 429);
     }
-    await bumpUsage(env, userId, "csv_exports");
-    const cutoff = new Date(Date.now() - limits.history_days * 86400000).toISOString();
+    const since = new Date(Date.now() - 36 * 31 * 24 * 60 * 60 * 1000).toISOString();
     const { results } = await env.DB.prepare(
-      "SELECT * FROM channel_snapshots WHERE channel_id=? AND created_at>=? ORDER BY created_at ASC LIMIT 1000",
+      "SELECT taken_at, subscribers, watch_hours, shorts_views, public_uploads_90d, gap_subscribers, gap_watch_hours, projected_date FROM snapshots WHERE channel_id=? AND subscriber_id=? AND taken_at>=? ORDER BY taken_at ASC LIMIT 5000",
     )
-      .bind(id, cutoff)
+      .bind(channelId, subscriberId, since)
       .all();
-    const lines = ["id,created_at,subscribers,uploads_90d,watch_hours_12m,shorts_views_90d,weekly_sub_growth"];
-    for (const row of results || []) {
-      lines.push(
-        [row.id, row.created_at, row.subscribers, row.uploads_90d, row.watch_hours_12m, row.shorts_views_90d, row.weekly_sub_growth]
-          .map(csvCell)
-          .join(","),
-      );
+    const header = ["taken_at", "subscribers", "watch_hours", "shorts_views", "public_uploads_90d", "gap_subscribers", "gap_watch_hours", "projected_date"];
+    const lines = [header.join(",")];
+    for (const r of results || []) {
+      lines.push([r.taken_at, r.subscribers, r.watch_hours, r.shorts_views, r.public_uploads_90d, r.gap_subscribers, r.gap_watch_hours, r.projected_date].map(csvCell).join(","));
     }
-    const base = (channel.handle || channel.name || channel.id).replace(/[^A-Za-z0-9_-]+/g, "-").replace(/^-+|-+$/g, "") || "channel";
-    return new Response(lines.join("\r\n") + "\r\n", {
-      status: 200,
-      headers: {
-        "Content-Type": "text/csv; charset=utf-8",
-        "Content-Disposition": `attachment; filename="${base}-history.csv"`,
-        "Cache-Control": "no-store",
-      },
+    const after = await bumpUsage(env, subscriberId, "csv_export");
+    const remaining = Math.max(0, limits.csv_exports_per_month - after);
+    return json({
+      channel_id: channelId,
+      exported_at: new Date().toISOString(),
+      csv: lines.join("\n"),
+      exports_remaining: remaining,
     });
   }
 
@@ -275,131 +288,125 @@ async function handleChannels(request, env, seg, url) {
 }
 
 async function handleAlerts(request, env) {
+  if (!env.DB) return json({ error: "server_not_ready" }, 503);
   if (request.method !== "POST") return json({ error: "method_not_allowed" }, 405);
   const session = await readSession(request, env);
   if (!session) return json({ error: "not_signed_in" }, 401);
-  if (rateLimited(request, "alerts_write", 20)) return json({ error: "rate_limited" }, 429);
-  const body = await readJson(request);
-  if (!body) return json({ error: "invalid_json" }, 400);
+  if (rateLimited(request, "alerts_create", 30)) return json({ error: "rate_limited" }, 429);
+  const subscriberId = session.user_sub;
   const plan = await activePlanFor(env, session);
+  const tier = baseTier(plan.tierId);
   const limits = limitsFor(plan.tierId);
-  const userId = "usr_" + session.user_sub;
-  if (limits.alerts_per_month <= 0) {
-    return json(
-      {
-        error: "plan_required",
-        feature: "alerts",
-        limit: { free: 0, paid: limitsFor("tracker").alerts_per_month, unit: "alerts per month" },
-      },
-      402,
-    );
-  }
-  const used = await readUsage(env, userId, "alerts");
-  if (used >= limits.alerts_per_month) {
-    return json({ error: "limit_reached", feature: "alerts", limit: { used, paid: limits.alerts_per_month, unit: "alerts per month" } }, 402);
-  }
+  const body = await readJson(request);
+  if (!body) return json({ error: "invalid_input", field: "body" }, 400);
   const channelId = typeof body.channel_id === "string" ? body.channel_id : "";
-  const channel = channelId
-    ? await env.DB.prepare("SELECT id FROM channels WHERE id=? AND user_id=?").bind(channelId, userId).first()
-    : null;
+  const threshold = Number(body.threshold_pct);
+  const target = typeof body.target === "string" ? body.target : "";
+  if (!channelId) return json({ error: "invalid_input", field: "channel_id" }, 400);
+  if (threshold !== 90 && threshold !== 100) return json({ error: "invalid_input", field: "threshold_pct" }, 400);
+  if (target !== "fan_funding" && target !== "ads_2027") return json({ error: "invalid_input", field: "target" }, 400);
+  if (limits.alerts_per_month <= 0) {
+    return json({ error: "tier_limit", detail: "Email alerts start on Tracker: 10 a month (Pro: 100). Upgrade: /pricing/" }, 402);
+  }
+  const channel = await ownedChannel(env, subscriberId, channelId);
   if (!channel) return json({ error: "channel_not_found" }, 404);
-  const metric = typeof body.metric === "string" ? body.metric.slice(0, 40) : "subscribers";
-  const threshold = Number(body.threshold);
-  if (!Number.isFinite(threshold) || threshold < 0) return json({ error: "invalid_input", field: "threshold" }, 400);
-  const email = typeof body.email === "string" && EMAIL_RE.test(body.email.trim()) ? body.email.trim().slice(0, 200) : null;
-  const id = randomId("al_");
-  await env.DB.prepare("INSERT INTO channel_alerts(id,user_id,channel_id,metric,threshold,email,created_at) VALUES(?,?,?,?,?,?,?)")
-    .bind(id, userId, channelId, metric, threshold, email, new Date().toISOString())
+  if (!env.RESEND_API_KEY) {
+    return json({ error: "email_not_connected", detail: "Email delivery is not connected yet, so alerts cannot be switched on." }, 503);
+  }
+  const used = await readUsage(env, subscriberId, "alert");
+  if (used >= limits.alerts_per_month) {
+    return json({ error: "tier_limit", detail: upgradeHint(tier), limit: limits.alerts_per_month }, 402);
+  }
+  const id = randomId("alert_");
+  const now = new Date().toISOString();
+  await env.DB.prepare(
+    "INSERT INTO alerts(id, channel_id, subscriber_id, threshold_pct, target, status, created_at) VALUES(?,?,?,?,?,?,?)",
+  )
+    .bind(id, channelId, subscriberId, threshold, target, "active", now)
     .run();
-  await bumpUsage(env, userId, "alerts");
-  return json({ alert: { id, channel_id: channelId, metric, threshold, email, created_at: new Date().toISOString() } }, 201);
+  const after = await bumpUsage(env, subscriberId, "alert");
+  return json({ alert_id: id, alerts_remaining_month: Math.max(0, limits.alerts_per_month - after) }, 201);
 }
 
 async function handleContact(request, env) {
   if (request.method !== "POST") return json({ error: "method_not_allowed" }, 405);
-  if (rateLimited(request, "contact", 8)) return json({ error: "rate_limited" }, 429);
+  if (!env.DB) return json({ error: "server_not_ready" }, 503);
+  if (rateLimited(request, "contact", 10)) return json({ error: "rate_limited" }, 429);
   let body = null;
-  const type = request.headers.get("Content-Type") || "";
-  if (type.includes("application/json")) {
-    body = await readJson(request);
-  } else {
-    try {
-      const form = await request.formData();
-      body = {
-        name: form.get("name"),
-        email: form.get("email"),
-        message: form.get("message"),
-        path: form.get("path"),
-      };
-    } catch {
-      body = null;
-    }
+  try {
+    body = await request.json();
+  } catch {
+    body = null;
   }
-  if (!body) return json({ error: "invalid_request" }, 400);
-  const email = typeof body.email === "string" ? body.email.trim() : "";
-  const message = typeof body.message === "string" ? body.message.trim() : "";
-  const name = typeof body.name === "string" ? body.name.trim().slice(0, 120) : null;
-  if (!EMAIL_RE.test(email) || email.length > 254) {
-    return json({ error: "invalid_email", field: "email", message: "Enter a valid email address." }, 400);
-  }
-  if (message.length < 2 || message.length > 5000) {
-    return json({ error: "invalid_message", field: "message", message: "Write a message between 2 and 5000 characters." }, 400);
-  }
+  if (!body || typeof body !== "object") return json({ error: "invalid_input" }, 400);
+  const email = typeof body.email === "string" ? body.email.trim().slice(0, 320) : "";
+  const message = typeof body.message === "string" ? body.message.trim().slice(0, 5000) : "";
+  const name = typeof body.name === "string" ? body.name.trim().slice(0, 120) : "";
+  const path = typeof body.path === "string" ? body.path.slice(0, 300) : "/contact/";
+  if (!EMAIL_RE.test(email)) return json({ error: "invalid_input", field: "email" }, 400);
+  if (!message) return json({ error: "invalid_input", field: "message" }, 400);
   const id = randomId("msg_");
-  const now = new Date().toISOString();
-  await env.DB.prepare("INSERT INTO shipsite_contact_messages(id,name,email,message,path,created_at) VALUES(?,?,?,?,?,?)")
-    .bind(id, name || null, email, message, typeof body.path === "string" ? body.path.slice(0, 300) : null, now)
+  await env.DB.prepare("INSERT INTO shipsite_contact_messages(id, path, payload, created_at) VALUES(?,?,?,?)")
+    .bind(id, path, JSON.stringify({ name, email, message }), new Date().toISOString())
     .run();
-  return json({ ok: true, stored: true, id, message: "Thanks — your message was received." }, 201);
+  return json({ ok: true, id }, 200);
 }
-
-const EVENT_NAMES = /^[a-z][a-z0-9_]{1,47}$/;
 
 async function handleEvents(request, env) {
   if (request.method !== "POST") return json({ error: "method_not_allowed" }, 405);
-  if (rateLimited(request, "events", 120)) return json({ error: "rate_limited" }, 429);
-  const body = await readJson(request);
-  if (!body || typeof body.name !== "string" || !EVENT_NAMES.test(body.name)) {
-    return json({ error: "invalid_event" }, 400);
+  let body = null;
+  try {
+    body = await request.json();
+  } catch {
+    body = null;
   }
-  const props = body.props && typeof body.props === "object" && !Array.isArray(body.props) ? body.props : {};
-  const sid = typeof body.sid === "string" && body.sid ? body.sid : "";
-  await recordEvent(env, body.name, typeof body.path === "string" ? body.path : "", props, sid);
-  return json({ ok: true }, 202);
+  if (!body || typeof body !== "object" || typeof body.name !== "string" || !body.name) {
+    return json({ error: "invalid_input" }, 400);
+  }
+  const sid = typeof body.sid === "string" ? body.sid : "";
+  const props = body.props && typeof body.props === "object" ? body.props : {};
+  await recordEvent(env, body.name, typeof body.path === "string" ? body.path : "/", props, sid);
+  return json({ ok: true }, 200);
 }
 
 export async function handleSiteApi(request, env, ctx) {
-  let url;
-  try {
-    url = new URL(request.url);
-  } catch {
-    return json({ error: "bad_request" }, 400);
+  const url = new URL(request.url);
+  const path = url.pathname;
+  if (!path.startsWith("/api/")) return null;
+
+  // A browser opening an API address gets a readable page, not raw JSON.
+  if (request.method === "GET" && wantsHtml(request)) {
+    return htmlPage(
+      "Channel Monetization Checker",
+      "<p>This address belongs to the site's own API and is used by its pages.</p><p>Open the checker to look up a channel instead.</p>",
+      200,
+    );
   }
-  const pathname = url.pathname.replace(/\/+$/, "") || "/";
-  if (!pathname.startsWith("/api/")) return null;
-  const seg = pathname.slice(1).split("/");
-  if (seg[0] === "pay") return handlePayRequest(request, env, ctx, url);
-  if (!env.DB && !["_site"].includes(seg[1])) {
-    return json({ error: "database_not_configured" }, 503);
+
+  if (path === "/api/_site/events") {
+    try {
+      return await handleEvents(request, env);
+    } catch {
+      return json({ ok: false }, 200);
+    }
   }
-  try {
-    if (seg[0] === "_site") {
-      if (seg[1] === "contact" && seg.length === 2) return await handleContact(request, env);
-      if (seg[1] === "events" && seg.length === 2) return await handleEvents(request, env);
-      return json({ error: "not_found" }, 404);
+  if (path === "/api/_site/contact") {
+    try {
+      return await handleContact(request, env);
+    } catch {
+      return json({ error: "server_error" }, 500);
     }
-    if (seg[0] === "channels") {
-      if (!env.DB) return json({ error: "database_not_configured" }, 503);
-      return await handleChannels(request, env, seg, url);
-    }
-    if (seg[0] === "alerts" && seg.length === 1) {
-      if (!env.DB) return json({ error: "database_not_configured" }, 503);
-      return await handleAlerts(request, env);
-    }
-    if (seg[0] === "health") return json({ ok: true, project: env.SHIPSITE_PROJECT_ID || null });
-    return wantsHtml(request) ? htmlPage("Not found", "<p>That address does not exist on this site.</p>", 404) : json({ error: "not_found" }, 404);
-  } catch (error) {
-    console.warn("site_api_error", String((error && error.message) || error).slice(0, 200));
-    return json({ error: "server_error" }, 500);
   }
+  if (path.startsWith("/api/pay/")) {
+    return handlePayRequest(request, env, ctx);
+  }
+  if (path === "/api/alerts") {
+    return handleAlerts(request, env);
+  }
+  if (path === "/api/channels" || path.startsWith("/api/channels/")) {
+    const seg = path.split("/").filter(Boolean); // ["api","channels",id?,action?]
+    return handleChannels(request, env, seg.slice(1));
+  }
+
+  return null;
 }

@@ -52,7 +52,7 @@ export const TIERS = {
     billing_period: null,
     limits: {
       channels: 1,
-      history_days: 30,
+      history_days: 0,
       csv_exports_per_month: 0,
       alerts_per_month: 0,
       recalculations_per_month: 10,
@@ -65,7 +65,7 @@ export const TIERS = {
     intro_usd: 1.99,
     billing_period: "month",
     limits: {
-      channels: 5,
+      channels: 10,
       history_days: 365,
       csv_exports_per_month: 0,
       alerts_per_month: 10,
@@ -78,7 +78,7 @@ export const TIERS = {
     price_usd: 39,
     billing_period: "year",
     limits: {
-      channels: 5,
+      channels: 10,
       history_days: 365,
       csv_exports_per_month: 0,
       alerts_per_month: 10,
@@ -91,9 +91,9 @@ export const TIERS = {
     price_usd: 12.99,
     billing_period: "month",
     limits: {
-      channels: 25,
-      history_days: 730,
-      csv_exports_per_month: 50,
+      channels: 50,
+      history_days: 1095,
+      csv_exports_per_month: 30,
       alerts_per_month: 100,
       recalculations_per_month: 500,
     },
@@ -104,9 +104,9 @@ export const TIERS = {
     price_usd: 129,
     billing_period: "year",
     limits: {
-      channels: 25,
-      history_days: 730,
-      csv_exports_per_month: 50,
+      channels: 50,
+      history_days: 1095,
+      csv_exports_per_month: 30,
       alerts_per_month: 100,
       recalculations_per_month: 500,
     },
