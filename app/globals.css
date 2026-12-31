@@ -318,3 +318,30 @@ a.ss-secondary { background: var(--surface); }
 .contact-form input:hover, .contact-form textarea:hover { background: #FDF8E8; }
 .contact-status { margin: 0; font-size: 15px; font-weight: 600; min-height: 24px; }
 .contact-status[data-state="error"] { color: #8A1B12; }
+
+/* ---- One content edge: every shell block uses the layout kit's container geometry ---- */
+.cmc-inner, .home-hero-inner, .site-header-inner, .site-footer-inner {
+  box-sizing: border-box;
+  inline-size: min(var(--ss-feature), 100% - 2 * var(--ss-gutter));
+  max-inline-size: none;
+  margin-inline: auto;
+  padding-inline: 0;
+}
+.cmc-closing {
+  box-sizing: border-box;
+  inline-size: min(var(--ss-feature), 100% - 2 * var(--ss-gutter));
+  max-inline-size: none;
+  margin-inline: auto;
+}
+.cmc-closing-inner { box-sizing: border-box; max-inline-size: none; margin-inline: 0; padding-inline: 0; padding-block: 28px; }
+.ss-skip {
+  position: fixed; top: 12px; left: 12px; z-index: 200;
+  background: var(--text); color: #F3EAD0; padding: 10px 16px; font-weight: 600;
+  inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; padding: 0;
+}
+.ss-skip:focus-visible, .ss-skip:focus {
+  inline-size: auto; block-size: auto; overflow: visible; clip-path: none; white-space: normal; padding: 10px 16px;
+}
+@media (max-width: 860px) {
+  .cmc-inner, .home-hero-inner, .site-header-inner, .site-footer-inner { padding-inline: 0; }
+}
