@@ -1,0 +1,78 @@
+{
+  "title": "Contact — Channel Monetization Checker",
+  "description": "Write to the site that runs the YouTube monetization check: a wrong result, a missing feature, a billing question, or a privacy request.",
+  "h1": "Contact Channel Monetization Checker",
+  "heroText": "Write through the form on this page. A real person reads it, and what you send is kept only long enough to answer it.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "what-to-write-in",
+      "title": "What to write in about",
+      "body": "Four kinds of message reach a useful answer: a result that looks wrong, a missing feature, anything about your plan, and privacy.",
+      "items": [
+        {
+          "title": "A result that looks wrong",
+          "body": "Paste the channel handle you checked and what you expected to see. The number the check shows, and the number you see on the channel's own page, is what we need to explain the difference."
+        },
+        {
+          "title": "A missing feature or a page that broke",
+          "body": "Name the page, the button or the plan card, and what you did. The URL and the time are enough; a sentence about the screen you got is better."
+        },
+        {
+          "title": "Billing, plans and refunds",
+          "body": "Give the email you signed up with and the date of the charge. A refund request is answered within two working days."
+        },
+        {
+          "title": "Privacy and deletion",
+          "body": "Give the email on the account and say whether you want your history removed or a copy of it first. Requests for deletion are answered within seven days."
+        }
+      ]
+    },
+    {
+      "id": "what-we-cannot-help-with",
+      "title": "What this site cannot help with",
+      "body": "Channel Monetization Checker reads public numbers on YouTube and counts what they show. It cannot tell you anything about someone else's private data.",
+      "items": [
+        {
+          "title": "Your channel's inside numbers",
+          "body": "Watch time and Shorts views from your own Studio are not public, and Channel Monetization Checker has no way to read them."
+        },
+        {
+          "title": "Appeals and strikes",
+          "body": "Only YouTube can look at a monetization decision or an appeal. Channel Monetization Checker cannot reverse one."
+        },
+        {
+          "title": "Faster results",
+          "body": "Checks run when you open the page or when a saved channel is due. No message will move a channel up the schedule."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": "Contact — Channel Monetization Checker",
+        "url": "https://site.example/contact/"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://site.example/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Contact",
+            "item": "https://site.example/contact/"
+          }
+        ]
+      }
+    ]
+  }
+}

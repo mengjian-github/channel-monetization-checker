@@ -1,0 +1,77 @@
+{
+  "title": "Refund policy — Channel Monetization Checker",
+  "description": "How refunds work for Tracker and Pro: the first billing period, yearly plans, and how to ask.",
+  "h1": "Refund policy",
+  "heroText": "A plan is charged through Stripe. If a first charge surprises you, write in within 14 days and it is refunded; the money goes back to the card that paid.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "first-period",
+      "title": "The first billing period",
+      "body": "The 14 days start on the day of the charge, not the day the account opened.",
+      "items": [
+        {
+          "title": "Monthly plans",
+          "body": "A first month on Tracker or Pro is refunded in full within 14 days of the charge, including the Tracker first-month price offered to new customers."
+        },
+        {
+          "title": "Yearly plans",
+          "body": "A first year is refunded in full within 14 days of the charge. After that the plan runs to its next renewal; cancelling stops the next charge."
+        }
+      ]
+    },
+    {
+      "id": "after-the-first-period",
+      "title": "Later charges and renewals",
+      "body": "A renewal is billed for the period it covers, so a refund applies only to a charge you did not expect and report quickly.",
+      "items": [
+        {
+          "title": "Wrongly charged",
+          "body": "A charge after you cancelled, or a charge for a plan you did not pick, is refunded once it is confirmed. Report it through the [contact form](/contact/) with the date and amount."
+        },
+        {
+          "title": "Refunded plans",
+          "body": "When a plan is refunded, the saved channels and their history stop updating and are removed after the refund settles."
+        }
+      ]
+    },
+    {
+      "id": "how-to-ask",
+      "title": "How to ask for a refund",
+      "body": "One message is enough. Write through the contact form on the contact page.",
+      "items": [
+        {
+          "title": "What to include",
+          "body": "The email on the account, the charge date and the amount. Send it through the [contact form](/contact/) and it is answered usually within two working days."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": "Refund policy — Channel Monetization Checker",
+        "url": "https://site.example/refund/"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://site.example/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Refund",
+            "item": "https://site.example/refund/"
+          }
+        ]
+      }
+    ]
+  }
+}

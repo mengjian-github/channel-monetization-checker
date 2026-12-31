@@ -1,0 +1,90 @@
+{
+  "title": "Privacy — Channel Monetization Checker",
+  "description": "What this site stores, why, and what it never does with your data. A channel check only reads public numbers.",
+  "h1": "Privacy",
+  "heroText": "This page says what Channel Monetization Checker collects, why, and how to have it removed. One rule covers everything: a check reads public numbers, and nothing about your own channel is asked for.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "what-is-collected",
+      "title": "What the site collects",
+      "body": "Two sets of data exist: what visitors give without an account, and what a signed-in account holds.",
+      "items": [
+        {
+          "title": "A check on a public channel",
+          "body": "The handle or channel URL you paste, the numbers read from the public page, and the date of the check. It is stored for the history the plan keeps and for no other purpose."
+        },
+        {
+          "title": "An account",
+          "body": "Your email address, the plan you are on, and the channels you save. Passwords are handled by the sign-in provider and never stored by this site."
+        },
+        {
+          "title": "Payment",
+          "body": "Card and bank details are handled by Stripe. The site stores Stripe's record of the subscription and no card number."
+        }
+      ]
+    },
+    {
+      "id": "how-it-is-used",
+      "title": "How that data is used",
+      "body": "Saved channels and history exist so the next check can tell you what changed.",
+      "items": [
+        {
+          "title": "History and alerts",
+          "body": "The stored history draws the estimate and the change since the last check. Email alerts go to the account email and cover the channels on your plan."
+        },
+        {
+          "title": "What the site does not do",
+          "body": "Data is not sold, shared with advertisers, or used to score channels for anyone else."
+        }
+      ]
+    },
+    {
+      "id": "deletion",
+      "title": "Deletion and contact",
+      "body": "You can ask for your account and its history to be deleted at any time.",
+      "items": [
+        {
+          "title": "Removing an account",
+          "body": "Send the request through the [contact form](/contact/) with the email on the account. History and saved channels go within seven days; billing records are kept as the tax law requires."
+        },
+        {
+          "title": "Browsing without an account",
+          "body": "A check run without signing in keeps only the public result for that check in the browser session. Closing the browser removes it."
+        }
+      ]
+    },
+    {
+      "id": "your-files",
+      "title": "Your Files",
+      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": "Privacy — Channel Monetization Checker",
+        "url": "https://site.example/privacy/"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://site.example/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Privacy",
+            "item": "https://site.example/privacy/"
+          }
+        ]
+      }
+    ]
+  }
+}

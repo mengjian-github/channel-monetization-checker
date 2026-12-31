@@ -1,0 +1,16 @@
+{
+  "name": "Channel Monetization Checker",
+  "short_name": "Channel Monetization Che",
+  "description": "Check YouTube Partner Program eligibility for both tiers, today and from February 1, 2027: enter four Studio numbers and see your gap and qualification date.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#f3c53b",
+  "theme_color": "#f3c53b",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

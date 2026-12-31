@@ -1,0 +1,66 @@
+{
+  "title": "Cookies — Channel Monetization Checker",
+  "description": "Cookies used by Channel Monetization Checker: what is needed to keep you signed in, and what is not used at all.",
+  "h1": "Cookies",
+  "heroText": "Channel Monetization Checker uses only the cookies a signed-in account needs to work. This page lists them and says what is not on the site.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "what-is-set",
+      "title": "What is set",
+      "body": "A signed-in session needs one cookie to remember who you are.",
+      "items": [
+        {
+          "title": "Session cookie",
+          "body": "Kept in your browser after sign-in until you sign out or it expires. Without it a saved channel and its history cannot load."
+        },
+        {
+          "title": "Plan state",
+          "body": "The site keeps the plan name and the billing status for the account, not your card. Stripe sets its own cookies during checkout."
+        }
+      ]
+    },
+    {
+      "id": "what-is-not-set",
+      "title": "What is not set",
+      "body": "There is no ad network, no analytics tag and no social button on any page.",
+      "items": [
+        {
+          "title": "No tracking cookies",
+          "body": "Channel Monetization Checker sets no cookie to follow your browsing, and none is shared with a third party."
+        },
+        {
+          "title": "Checking without an account",
+          "body": "A check run without signing in sets no cookie. The result stays in the browser session for that check and is not stored on the site."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": "Cookies — Channel Monetization Checker",
+        "url": "https://site.example/cookies/"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://site.example/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Cookies",
+            "item": "https://site.example/cookies/"
+          }
+        ]
+      }
+    ]
+  }
+}

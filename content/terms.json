@@ -1,0 +1,81 @@
+{
+  "title": "Terms — Channel Monetization Checker",
+  "description": "The terms for using Channel Monetization Checker: what the check does, what it does not promise, and how plans are billed.",
+  "h1": "Channel Monetization Checker terms of use",
+  "heroText": "These terms cover Channel Monetization Checker: the public check on the home page, the saved-channel plans, and the reports a plan keeps. Using the site means agreeing to them.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "what-the-service-is",
+      "title": "What the service is",
+      "body": "Channel Monetization Checker is an independent tool that reads public YouTube numbers and estimates whether a channel meets the requirements for monetization.",
+      "items": [
+        {
+          "title": "An estimate, not a decision",
+          "body": "YouTube makes every eligibility decision. The check shows what public numbers indicate; it cannot confirm a channel's status."
+        },
+        {
+          "title": "Independent site",
+          "body": "Channel Monetization Checker is not affiliated with YouTube or Google, and it is not endorsed by them. The names are used only to say which platform is being checked."
+        }
+      ]
+    },
+    {
+      "id": "what-is-not-promised",
+      "title": "What is not promised",
+      "body": "Numbers on YouTube can change at any moment, and a channel can hide parts of its page.",
+      "items": [
+        {
+          "title": "Accuracy",
+          "body": "The result is as good as the numbers that were public when it ran. Channel Monetization Checker does not promise that a result matches YouTube's own records."
+        },
+        {
+          "title": "Availability",
+          "body": "A check can fail if YouTube does not show a channel's numbers, or if the site is down for maintenance. The site is provided as it is."
+        }
+      ]
+    },
+    {
+      "id": "billing",
+      "title": "Billing, cancellations and liability",
+      "body": "Plans renew automatically until cancelled.",
+      "items": [
+        {
+          "title": "Billing",
+          "body": "Every paid plan is charged through Stripe at the price shown when you sign up. Cancelling stops the next renewal and the plan runs to the end of the paid period."
+        },
+        {
+          "title": "Liability",
+          "body": "Channel Monetization Checker is not liable for decisions made on the basis of a check. The maximum claim is the amount paid in the last billing period."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": "Terms — Channel Monetization Checker",
+        "url": "https://site.example/terms/"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://site.example/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Terms",
+            "item": "https://site.example/terms/"
+          }
+        ]
+      }
+    ]
+  }
+}

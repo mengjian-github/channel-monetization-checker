@@ -1,0 +1,1588 @@
+{
+  "title": "Channel Monetization Checker",
+  "description": "Check YouTube Partner Program eligibility for both tiers, today and from February 1, 2027: enter four Studio numbers and see your gap and qualification date.",
+  "brandName": "Channel Monetization Checker",
+  "domain": "channel-monetization-checker.shipsite-preview.dev",
+  "language": "en",
+  "locales": [],
+  "routes": [
+  {
+    "path": "/",
+    "contentKey": "home",
+    "title": "YouTube Monetization Checker — Free, No Login, 2027 Math",
+    "description": "Free YouTube monetization checker: see your status for both Partner Program tiers, the 2027 thresholds, and your gap to 500 and 1,000 subscribers. No login, no cap.",
+    "index": true,
+    "canonical": "/",
+    "navLabel": "Monetization Checker",
+    "role": "home",
+    "routeArchetype": "home_tool",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "2c87742e3ed704c644e7237c0e4d6387a0d7b4c574a311ca51c35f54a368b379",
+    "requiredStates": [
+      "empty",
+      "selected_or_uploaded",
+      "processing",
+      "success",
+      "validation_error",
+      "runtime_error",
+      "reset"
+    ],
+    "requiredActions": [
+      "select_or_upload",
+      "preview_source",
+      "start_or_confirm_processing",
+      "preview_result",
+      "download",
+      "replace_or_reset"
+    ],
+    "copyContractRef": "copy:33215f5a4d37b88a753e6b1736f7bdcef301fdc83bca5cdc7078f551cab94cb3",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-31"
+  },
+  {
+    "path": "/pricing/",
+    "contentKey": "pricing",
+    "title": "Pricing — Check a YouTube channel every day",
+    "description": "Four plans for watching a channel's progress toward 1,000 subscribers and 8,000 watch hours. Daily checks, history, and email alerts. Cancel anytime.",
+    "index": true,
+    "canonical": "/pricing/",
+    "navLabel": "Pricing",
+    "role": "pricing",
+    "routeArchetype": "pricing",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/pricing/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "bfdc0c8a0a4b7c56ad2a0f107d9ef1df8127af701c5cb97c20699f8f059aa555",
+    "requiredStates": [
+      "plans_ready",
+      "checkout_unavailable_or_removed"
+    ],
+    "requiredActions": [
+      "inspect_plan_limits",
+      "select_plan_or_contact"
+    ],
+    "copyContractRef": "copy:c5de3537b707d1c9f1ff8f4255d289a84c2c9195a3286f66dbbbda3b0d04d199",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-31"
+  },
+  {
+    "path": "/contact/",
+    "contentKey": "contact",
+    "title": "Contact — Channel Monetization Checker",
+    "description": "Write to the site that runs the YouTube monetization check: a wrong result, a missing feature, a billing question, or a privacy request.",
+    "index": true,
+    "canonical": "/contact/",
+    "navLabel": "Contact — Channel Monetization Checker",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/contact/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "90e3355654860c83f8f4edd28bd7f843b421791131e6f4e6af254b9c95e83da4",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:2c3749e08d1d7fcdc787e3c8c4ca282a245e6f77364a97f0fbaa78750e316ff7",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-31"
+  },
+  {
+    "path": "/privacy/",
+    "contentKey": "privacy",
+    "title": "Privacy — Channel Monetization Checker",
+    "description": "What this site stores, why, and what it never does with your data. A channel check only reads public numbers.",
+    "index": true,
+    "canonical": "/privacy/",
+    "navLabel": "Privacy — Channel Monetization Checker",
+    "routeArchetype": "legal",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/privacy/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "94f1860f82d47963e03920a501d41409f4e394c8484ef23263e30ad6ef68350e",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:a45c76dfb9573579cda6bfe706834a32d5909b8b821039a0504a774295147c69",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-31"
+  },
+  {
+    "path": "/terms/",
+    "contentKey": "terms",
+    "title": "Terms — Channel Monetization Checker",
+    "description": "The terms for using Channel Monetization Checker: what the check does, what it does not promise, and how plans are billed.",
+    "index": true,
+    "canonical": "/terms/",
+    "navLabel": "Terms — Channel Monetization Checker",
+    "routeArchetype": "legal",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/terms/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "0e8cabd842d434b6e142b7e06328fd493d03186d612deb333bd55ae20475d58e",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:3f960e5faad93e30951dee4979806f0910db890de6664f80106b1fe1e1fb6acd",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-31"
+  },
+  {
+    "path": "/cookies/",
+    "contentKey": "cookies",
+    "title": "Cookies — Channel Monetization Checker",
+    "description": "Cookies used by Channel Monetization Checker: what is needed to keep you signed in, and what is not used at all.",
+    "index": true,
+    "canonical": "/cookies/",
+    "navLabel": "Cookies — Channel Monetization Checker",
+    "routeArchetype": "legal",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/cookies/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "ee8555e48287fd982932ee2341edc54804d6168b9c32539d69aa5d03e5e3c1d9",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:1fd4a7b5c2f10b86b277047d881c6aad9583a6da94cd817971ef523d52fac9de",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-31"
+  },
+  {
+    "path": "/refund/",
+    "contentKey": "refund",
+    "title": "Refund policy — Channel Monetization Checker",
+    "description": "How refunds work for Tracker and Pro: the first billing period, yearly plans, and how to ask.",
+    "index": true,
+    "canonical": "/refund/",
+    "navLabel": "Refund policy — Channel Monetization Checker",
+    "routeArchetype": "legal",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/refund/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "e5b761ce75653e2c79a4e79e8f24bcf5310a3bd8acf28e3963370d201a04b7d7",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:3c7b0ee0ecd71142e91a2c2090d11e961a71dfb7e66b7066f91fe5466458ec39",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-31"
+  }
+],
+  "nav": [
+  {
+    "label": "Monetization Checker",
+    "href": "/"
+  },
+  {
+    "label": "Pricing",
+    "href": "/pricing/"
+  }
+],
+  "navGroups": [],
+  "navMore": [],
+  "design": {
+  "background": "#f3c53b",
+  "surface": "#ffffff",
+  "text": "#17181c",
+  "accent": "#17181c",
+  "font": "system-ui, sans-serif"
+},
+  "visual": {
+  "layoutArchetype": "",
+  "navigationModel": "",
+  "heroComposition": "",
+  "radiusFamily": "",
+  "buttonGeometry": "",
+  "surfaceTreatment": "",
+  "backgroundTexture": "",
+  "dataDisplay": "",
+  "iconLanguage": "",
+  "sectionSequence": [
+    "hero-herotool",
+    "answer",
+    "tool",
+    "cannot-read",
+    "two-thresholds",
+    "worked-examples",
+    "faq",
+    "closing-tool",
+    "footer"
+  ],
+  "density": "comfortable",
+  "motion": "subtle",
+  "motionMotifs": [
+    "",
+    "",
+    ""
+  ],
+  "typeScale": 1.4,
+  "headingWeight": 700,
+  "headingCase": "none",
+  "contentMeasure": 68,
+  "maxWidth": 1200,
+  "colors": {
+    "background": "#f3c53b",
+    "surface": "#ffffff",
+    "text": "#17181c",
+    "accent": "#17181c",
+    "secondary": "#0e6b45",
+    "gradient": {
+      "angle": 150,
+      "from": "#d9b037",
+      "to": "#b19132"
+    },
+    "font": "'Barlow', 'Helvetica Neue', Arial, sans-serif",
+    "headingFont": "'Big Shoulders Display', 'Arial Narrow', sans-serif"
+  },
+  "variantDefaults": {
+    "hero": "",
+    "tool": "",
+    "primary": "",
+    "notReady": "",
+    "secondary": "",
+    "input": "",
+    "select": "",
+    "statusStrip": "",
+    "steps": "",
+    "cards": "",
+    "table": "",
+    "faq": ""
+  },
+  "aestheticDirection": "",
+  "customDialect": {
+    "space": {
+      "related": 0.9,
+      "group": 1.05,
+      "section": 1.25
+    },
+    "headingTracking": "-0.01em",
+    "displayFloorBoost": 1.1,
+    "textureOpacity": 0,
+    "motion": {
+      "duration": 0.6,
+      "distance": 1,
+      "ease": "cubic-bezier(0.2,0.7,0.2,1)"
+    }
+  },
+  "firstScreenBrief": "",
+  "brandVoice": {
+    "headline": "The bar doubles on 1 February 2027.",
+    "lede": "Paste the four numbers from YouTube Studio and see both Partner Program doors, today's and 2027's, with your gap and a date."
+  },
+  "signatureObject": "",
+  "subjectInventory": []
+},
+  "composition": {
+  "root": {
+    "type": "shell",
+    "children": [
+      {
+        "type": "nav"
+      },
+      {
+        "type": "tool",
+        "emphasis": "lead",
+        "capability": "subscriber-date-weeks"
+      },
+      {
+        "type": "stack",
+        "variant": "HeroTool 舞台：高亮黄 #F3C53B 从页眉下连续铺到底，中间不出现第二种底色；内部全部内容共用一条左缘与内容",
+        "label": "HeroTool stage",
+        "children": [
+          {
+            "type": "hero",
+            "variant": "只渲染冻结 opening 的 H1 'YouTube Monetization Checker' 一行（Big Sho",
+            "emphasis": "lead"
+          },
+          {
+            "type": "statusStrip",
+            "variant": "贴工作台底边内侧的一行 role=status 活文本：空态说需要哪四个数字；运行说正在核对哪一档（aria-live="
+          },
+          {
+            "type": "prose",
+            "variant": "冻结 opening 的短答段落与其两条链接（主链接 'Check my channel now' 指向 #checke",
+            "emphasis": "lead"
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "group",
+            "span": 7,
+            "children": [
+              {
+                "type": "prose",
+                "variant": "只渲染本节 h2 与 lede，落在白底阅读面上。",
+                "source": "answer"
+              },
+              {
+                "type": "steps",
+                "variant": "三条有序步骤：普通阿拉伯数字与正文同字号、深墨、不补零、不加圈框；h3 在上、说明在下。",
+                "source": "answer"
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "span": 5,
+            "children": [
+              {
+                "type": "cards",
+                "variant": "九条无框题文行（h3 + 段落），整组落在浅黄阶 #FBEFC4 平涂块内（14px 圆角、24px 内边距）；原文链接",
+                "source": "answer"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "group",
+            "span": 6,
+            "children": [
+              {
+                "type": "prose",
+                "variant": "只渲染本节 h2 与 lede。",
+                "source": "tool"
+              },
+              {
+                "type": "steps",
+                "variant": "七条有序说明，普通数字，h3 在上、说明在下，步骤间距大于行内间距。",
+                "source": "tool"
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "span": 6,
+            "children": [
+              {
+                "type": "cards",
+                "variant": "七条无框题文行，白底，无图标砖；与左列共享上缘。",
+                "source": "tool"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "group",
+            "span": 7,
+            "children": [
+              {
+                "type": "prose",
+                "variant": "只渲染本节 h2 与 lede。",
+                "source": "cannot-read"
+              },
+              {
+                "type": "cards",
+                "variant": "八条『读不到什么』无框题文行，整组落在浅黄阶块上；这是全站信任的落点，条目写成一行结论 + 一句为什么。",
+                "source": "cannot-read"
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "span": 5,
+            "children": [
+              {
+                "type": "media",
+                "variant": "栏宽原创编辑图版 /images/unreadable-field.png：12px 圆角、无描边、无阴影、下不配图注；",
+                "source": "cannot-read"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "group",
+            "span": 12,
+            "children": [
+              {
+                "type": "prose",
+                "variant": "只渲染本节 h2 与 lede。",
+                "source": "two-thresholds"
+              },
+              {
+                "type": "table",
+                "variant": "冻结的四列阈值对照表：表头下 2px #17181C 实线，偶行压浅黄阶 #FBEFC4，数字 tabular-nums",
+                "source": "two-thresholds"
+              },
+              {
+                "type": "cards",
+                "variant": "表后九条说明作两列无框题文行（手机单列），标题在上、句子在下。",
+                "source": "two-thresholds"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "group",
+            "span": 8,
+            "children": [
+              {
+                "type": "prose",
+                "variant": "只渲染本节 h2 与 lede。",
+                "source": "worked-examples"
+              },
+              {
+                "type": "steps",
+                "variant": "两个算例逐条呈现，内部数字（50、800、4,800、500、1,500、5,500）用 tabular-nums，句内",
+                "source": "worked-examples"
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "span": 4,
+            "children": [
+              {
+                "type": "actions",
+                "variant": "算例旁安静的次级动作组：'Try this example' 与 'Clear'，都是带下划线的文字链接（不是第二个主按",
+                "label": "Try this example"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "variant": "白底，与上一块之间只靠留白与底色分节，不画分割线。",
+        "label": "FAQ",
+        "children": [
+          {
+            "type": "prose",
+            "variant": "只渲染本节 h2 与 lede。",
+            "source": "faq"
+          },
+          {
+            "type": "faq",
+            "variant": "单列原生 details/summary：问在上答在下，summary 高 ≥48px、Barlow 600 19px，",
+            "source": "faq"
+          }
+        ]
+      },
+      {
+        "type": "actions",
+        "variant": "全页唯一收尾带：深墨 #17181C 平涂、14px 圆角横贯内容宽，左端一颗高亮黄小双横杆；带内只有一句 'Check",
+        "label": "Check my channel now"
+      },
+      {
+        "type": "footer"
+      }
+    ]
+  }
+},
+  "routeCompositions": {
+  "/pricing/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav",
+          "variant": "与首页完全相同的页眉。"
+        },
+        {
+          "type": "stack",
+          "variant": "页头黄场：高亮黄从页眉下铺到开场短答段底部，只放一行 H1 与一段短答，不放图、不放徽章、不放价格。",
+          "children": [
+            {
+              "type": "hero",
+              "variant": "一行 Big Shoulders 700 的 H1 'Pricing'（与导航标签同名）；上下都不放眉标、徽章或图片。",
+              "emphasis": "lead"
+            },
+            {
+              "type": "prose",
+              "variant": "冻结 opening 段落与其两条链接，行宽 ≤72 字符。"
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "variant": "白底；这一整块就是买家认得的那张定价页。",
+          "label": "Plans",
+          "children": [
+            {
+              "type": "prose",
+              "variant": "只渲染本节 h2 与 lede；其下紧跟计费周期切换（Monthly / Yearly，默认 Monthly，选中态为墨",
+              "source": "plans"
+            },
+            {
+              "type": "cards",
+              "variant": "两张套餐卡并排：Tracker 为推荐入口档（2px 墨边＋顶部一条高亮黄横带，只此一张实心墨按钮，标签 'Start",
+              "source": "plans"
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "label": "Comparison",
+          "children": [
+            {
+              "type": "prose",
+              "variant": "只渲染本节 h2 与 lede。",
+              "source": "comparison"
+            },
+            {
+              "type": "table",
+              "variant": "冻结的两列对照表：表头下 2px #17181C 实线，偶行压浅黄阶，数字 tabular-nums；手机重排为带列名标",
+              "source": "comparison"
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "variant": "浅黄阶 #FBEFC4 平涂带（14px 圆角、24px 内边距），容纳折叠的计费问答。",
+          "label": "Billing questions",
+          "children": [
+            {
+              "type": "faq",
+              "variant": "折叠的计费问答：取消、额度重置、首期优惠结束后按什么价续、退款怎么申请（末尾一条指向 /refund/ 的文字链接）。s"
+            }
+          ]
+        },
+        {
+          "type": "actions",
+          "variant": "全页唯一收尾带：深墨 #17181C 平涂、14px 圆角，带内只有一句 'Run the free check'，高亮",
+          "label": "Run the free check"
+        },
+        {
+          "type": "footer",
+          "variant": "与首页完全相同的页脚。"
+        }
+      ]
+    }
+  },
+  "/contact/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav",
+          "variant": "与首页完全相同的页眉。"
+        },
+        {
+          "type": "stack",
+          "variant": "页头黄场：一行 H1 与一段短答。",
+          "children": [
+            {
+              "type": "hero",
+              "variant": "一行 Big Shoulders 700 的 H1 'Contact Channel Monetization Chec",
+              "emphasis": "lead"
+            },
+            {
+              "type": "prose",
+              "variant": "冻结 opening 段落，行宽 ≤72 字符。"
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "variant": "手机端表单排在长说明之前（表单先于说明组出现）。",
+          "children": [
+            {
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "form",
+                  "variant": "白色工作台（2px 墨边、14px 圆角、24px 内边距）：标签在上、输入框 2px 墨边 9px 圆角；一颗实心深墨",
+                  "capability": "contact-message",
+                  "children": [
+                    {
+                      "type": "input",
+                      "label": "Your email",
+                      "name": "email",
+                      "placeholder": "you@example.com",
+                      "required": true,
+                      "inputType": "email"
+                    },
+                    {
+                      "type": "select",
+                      "label": "What it is about",
+                      "name": "topic",
+                      "required": true,
+                      "options": [
+                        "[object Object]",
+                        "[object Object]",
+                        "[object Object]",
+                        "[object Object]"
+                      ]
+                    },
+                    {
+                      "type": "textarea",
+                      "label": "Your message",
+                      "name": "message",
+                      "placeholder": "Tell us the page, the numbers you entered and what you expected to see.",
+                      "required": true
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 5,
+              "children": [
+                {
+                  "type": "prose",
+                  "variant": "只渲染本节 h2 与 lede。",
+                  "source": "what-to-write-in"
+                },
+                {
+                  "type": "cards",
+                  "variant": "四条无框题文行，整组落在浅黄阶块内。",
+                  "source": "what-to-write-in"
+                },
+                {
+                  "type": "prose",
+                  "variant": "只渲染本节 h2 与 lede。",
+                  "source": "what-we-cannot-help-with"
+                },
+                {
+                  "type": "cards",
+                  "variant": "三条无框题文行，白底。",
+                  "source": "what-we-cannot-help-with"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "footer",
+          "variant": "与首页完全相同的页脚。"
+        }
+      ]
+    }
+  },
+  "/privacy/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav",
+          "variant": "与首页完全相同的页眉。"
+        },
+        {
+          "type": "stack",
+          "variant": "页头黄场：一行 H1 与开场段。",
+          "children": [
+            {
+              "type": "hero",
+              "variant": "一行 Big Shoulders 700 的 H1 'Privacy'。",
+              "emphasis": "lead"
+            },
+            {
+              "type": "prose",
+              "variant": "冻结 opening 段落。"
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 12,
+              "children": [
+                {
+                  "type": "prose",
+                  "variant": "h2 与段落；正文居中阅读栏，行宽 ≤68 字符，段间距 ≥0.75 行。",
+                  "source": "what-is-collected"
+                },
+                {
+                  "type": "cards",
+                  "variant": "三条无框题文行，整组落在浅黄阶块内。",
+                  "source": "what-is-collected"
+                },
+                {
+                  "type": "prose",
+                  "variant": "h2 与段落。",
+                  "source": "how-it-is-used"
+                },
+                {
+                  "type": "cards",
+                  "variant": "两条无框题文行。",
+                  "source": "how-it-is-used"
+                },
+                {
+                  "type": "prose",
+                  "variant": "h2 与段落，保留原文指向 /contact/ 的链接。",
+                  "source": "deletion"
+                },
+                {
+                  "type": "cards",
+                  "variant": "两条无框题文行。",
+                  "source": "deletion"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "footer",
+          "variant": "与首页完全相同的页脚。"
+        }
+      ]
+    }
+  },
+  "/terms/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav",
+          "variant": "与首页完全相同的页眉。"
+        },
+        {
+          "type": "stack",
+          "variant": "页头黄场：一行 H1 与开场段。",
+          "children": [
+            {
+              "type": "hero",
+              "variant": "一行 Big Shoulders 700 的 H1 'Terms'。",
+              "emphasis": "lead"
+            },
+            {
+              "type": "prose",
+              "variant": "冻结 opening 段落。"
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 12,
+              "children": [
+                {
+                  "type": "prose",
+                  "variant": "h2 与段落；正文居中阅读栏，行宽 ≤68 字符。",
+                  "source": "what-the-service-is"
+                },
+                {
+                  "type": "cards",
+                  "variant": "本节清单条目作无框题文行，整组落在浅黄阶块内。",
+                  "source": "what-the-service-is"
+                },
+                {
+                  "type": "prose",
+                  "variant": "h2 与段落。",
+                  "source": "what-is-not-promised"
+                },
+                {
+                  "type": "cards",
+                  "variant": "本节清单条目作无框题文行。",
+                  "source": "what-is-not-promised"
+                },
+                {
+                  "type": "prose",
+                  "variant": "h2 与段落，保留原文指向 /refund/ 的链接。",
+                  "source": "billing"
+                },
+                {
+                  "type": "cards",
+                  "variant": "本节清单条目作无框题文行。",
+                  "source": "billing"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "footer",
+          "variant": "与首页完全相同的页脚。"
+        }
+      ]
+    }
+  },
+  "/cookies/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav",
+          "variant": "与首页完全相同的页眉。"
+        },
+        {
+          "type": "stack",
+          "variant": "页头黄场：一行 H1 与开场段。",
+          "children": [
+            {
+              "type": "hero",
+              "variant": "一行 Big Shoulders 700 的 H1 'Cookies'。",
+              "emphasis": "lead"
+            },
+            {
+              "type": "prose",
+              "variant": "冻结 opening 段落。"
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 12,
+              "children": [
+                {
+                  "type": "prose",
+                  "variant": "h2 与段落；正文居中阅读栏，行宽 ≤68 字符。",
+                  "source": "what-is-set"
+                },
+                {
+                  "type": "cards",
+                  "variant": "本节清单条目作无框题文行，整组落在浅黄阶块内。",
+                  "source": "what-is-set"
+                },
+                {
+                  "type": "prose",
+                  "variant": "h2 与段落。",
+                  "source": "what-is-not-set"
+                },
+                {
+                  "type": "cards",
+                  "variant": "本节清单条目作无框题文行。",
+                  "source": "what-is-not-set"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "footer",
+          "variant": "与首页完全相同的页脚。"
+        }
+      ]
+    }
+  },
+  "/refund/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav",
+          "variant": "与首页完全相同的页眉。"
+        },
+        {
+          "type": "stack",
+          "variant": "页头黄场：一行 H1 与开场段。",
+          "children": [
+            {
+              "type": "hero",
+              "variant": "一行 Big Shoulders 700 的 H1 'Refund policy'。",
+              "emphasis": "lead"
+            },
+            {
+              "type": "prose",
+              "variant": "冻结 opening 段落。"
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 12,
+              "children": [
+                {
+                  "type": "prose",
+                  "variant": "h2 与段落；正文居中阅读栏，行宽 ≤68 字符。",
+                  "source": "first-period"
+                },
+                {
+                  "type": "cards",
+                  "variant": "本节清单条目作无框题文行，整组落在浅黄阶块内。",
+                  "source": "first-period"
+                },
+                {
+                  "type": "prose",
+                  "variant": "h2 与段落。",
+                  "source": "after-the-first-period"
+                },
+                {
+                  "type": "cards",
+                  "variant": "本节清单条目作无框题文行。",
+                  "source": "after-the-first-period"
+                },
+                {
+                  "type": "prose",
+                  "variant": "h2 与段落，保留原文指向 /contact/ 的链接。",
+                  "source": "how-to-ask"
+                },
+                {
+                  "type": "cards",
+                  "variant": "本节清单条目作无框题文行。",
+                  "source": "how-to-ask"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "footer",
+          "variant": "与首页完全相同的页脚。"
+        }
+      ]
+    }
+  },
+  "/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "tool",
+          "emphasis": "lead",
+          "capability": "subscriber-date-weeks"
+        },
+        {
+          "type": "stack",
+          "variant": "HeroTool 舞台：高亮黄 #F3C53B 从页眉下连续铺到底，中间不出现第二种底色；内部全部内容共用一条左缘与内容",
+          "label": "HeroTool stage",
+          "children": [
+            {
+              "type": "hero",
+              "variant": "只渲染冻结 opening 的 H1 'YouTube Monetization Checker' 一行（Big Sho",
+              "emphasis": "lead"
+            },
+            {
+              "type": "statusStrip",
+              "variant": "贴工作台底边内侧的一行 role=status 活文本：空态说需要哪四个数字；运行说正在核对哪一档（aria-live="
+            },
+            {
+              "type": "prose",
+              "variant": "冻结 opening 的短答段落与其两条链接（主链接 'Check my channel now' 指向 #checke",
+              "emphasis": "lead"
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "prose",
+                  "variant": "只渲染本节 h2 与 lede，落在白底阅读面上。",
+                  "source": "answer"
+                },
+                {
+                  "type": "steps",
+                  "variant": "三条有序步骤：普通阿拉伯数字与正文同字号、深墨、不补零、不加圈框；h3 在上、说明在下。",
+                  "source": "answer"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 5,
+              "children": [
+                {
+                  "type": "cards",
+                  "variant": "九条无框题文行（h3 + 段落），整组落在浅黄阶 #FBEFC4 平涂块内（14px 圆角、24px 内边距）；原文链接",
+                  "source": "answer"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 6,
+              "children": [
+                {
+                  "type": "prose",
+                  "variant": "只渲染本节 h2 与 lede。",
+                  "source": "tool"
+                },
+                {
+                  "type": "steps",
+                  "variant": "七条有序说明，普通数字，h3 在上、说明在下，步骤间距大于行内间距。",
+                  "source": "tool"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 6,
+              "children": [
+                {
+                  "type": "cards",
+                  "variant": "七条无框题文行，白底，无图标砖；与左列共享上缘。",
+                  "source": "tool"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "prose",
+                  "variant": "只渲染本节 h2 与 lede。",
+                  "source": "cannot-read"
+                },
+                {
+                  "type": "cards",
+                  "variant": "八条『读不到什么』无框题文行，整组落在浅黄阶块上；这是全站信任的落点，条目写成一行结论 + 一句为什么。",
+                  "source": "cannot-read"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 5,
+              "children": [
+                {
+                  "type": "media",
+                  "variant": "栏宽原创编辑图版 /images/unreadable-field.png：12px 圆角、无描边、无阴影、下不配图注；",
+                  "source": "cannot-read"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 12,
+              "children": [
+                {
+                  "type": "prose",
+                  "variant": "只渲染本节 h2 与 lede。",
+                  "source": "two-thresholds"
+                },
+                {
+                  "type": "table",
+                  "variant": "冻结的四列阈值对照表：表头下 2px #17181C 实线，偶行压浅黄阶 #FBEFC4，数字 tabular-nums",
+                  "source": "two-thresholds"
+                },
+                {
+                  "type": "cards",
+                  "variant": "表后九条说明作两列无框题文行（手机单列），标题在上、句子在下。",
+                  "source": "two-thresholds"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 8,
+              "children": [
+                {
+                  "type": "prose",
+                  "variant": "只渲染本节 h2 与 lede。",
+                  "source": "worked-examples"
+                },
+                {
+                  "type": "steps",
+                  "variant": "两个算例逐条呈现，内部数字（50、800、4,800、500、1,500、5,500）用 tabular-nums，句内",
+                  "source": "worked-examples"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 4,
+              "children": [
+                {
+                  "type": "actions",
+                  "variant": "算例旁安静的次级动作组：'Try this example' 与 'Clear'，都是带下划线的文字链接（不是第二个主按",
+                  "label": "Try this example"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "variant": "白底，与上一块之间只靠留白与底色分节，不画分割线。",
+          "label": "FAQ",
+          "children": [
+            {
+              "type": "prose",
+              "variant": "只渲染本节 h2 与 lede。",
+              "source": "faq"
+            },
+            {
+              "type": "faq",
+              "variant": "单列原生 details/summary：问在上答在下，summary 高 ≥48px、Barlow 600 19px，",
+              "source": "faq"
+            }
+          ]
+        },
+        {
+          "type": "actions",
+          "variant": "全页唯一收尾带：深墨 #17181C 平涂、14px 圆角横贯内容宽，左端一颗高亮黄小双横杆；带内只有一句 'Check",
+          "label": "Check my channel now"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  }
+},
+  "capabilities": [
+  {
+    "id": "subscriber-date-weeks",
+    "title": "Weeks to the next subscriber threshold",
+    "summary": "The projected-date arithmetic the verdict sheet uses: how many whole weeks the visitor's subscribers-per-week rate needs to close the gap to a 500 or 1,000 subscriber threshold.",
+    "operation": "formula",
+    "params": {
+      "expression": "ceil(max(0, target_subscribers - subscribers) / max(subscribers_per_week, 0.01))",
+      "precision": 0,
+      "unit": "weeks"
+    },
+    "execution": "client",
+    "privacy": "in-browser",
+    "privacyNote": "The four figures and the rate stay in the browser tab; no account and no server call.",
+    "inputs": [
+      {
+        "id": "subscribers",
+        "kind": "number",
+        "label": "Subscribers now",
+        "required": true
+      },
+      {
+        "id": "target_subscribers",
+        "kind": "select",
+        "label": "Subscriber threshold",
+        "required": true,
+        "options": [
+          {
+            "value": "500",
+            "label": "Fan funding: 500 subscribers"
+          },
+          {
+            "value": "1000",
+            "label": "Ad revenue: 1,000 subscribers"
+          }
+        ]
+      },
+      {
+        "id": "subscribers_per_week",
+        "kind": "number",
+        "label": "Subscribers per week",
+        "required": true
+      }
+    ],
+    "outputs": [
+      {
+        "kind": "value",
+        "label": "Weeks until the threshold"
+      }
+    ],
+    "states": {
+      "idle": "Waiting for subscribers, a threshold and a weekly rate.",
+      "working": "Working out the weeks.",
+      "success": "Returns the whole weeks to the threshold; the verdict sheet adds them to today's",
+      "error": "A rate of 0 or a blank rate returns no date rather than guessing one.",
+      "empty": "No date is printed while the rate is empty."
+    },
+    "validation": [
+      {
+        "id": "rate-positive",
+        "rule": "subscribers_per_week must be greater than 0 for a date to be shown",
+        "message": "Add subscribers per week above 0 to get a date."
+      }
+    ],
+    "limits": {
+      "maxInputBytes": 1024,
+      "notes": "Pure arithmetic in the browser; nothing is sent anywhere."
+    },
+    "telemetry": [
+      "subscriber-date-weeks-run"
+    ]
+  },
+  {
+    "id": "contact-message",
+    "title": "Send a message to the site owner",
+    "summary": "Trims and collapses what the visitor typed, checks that an email, a topic and a message are present, then hands the message to the site's standard contact form (form data-shipsite-contact) and reports the result in the status line under the",
+    "operation": "text-transform",
+    "params": {
+      "pipeline": [
+        "trim",
+        "collapse-whitespace"
+      ],
+      "sourceInput": "message"
+    },
+    "execution": "client",
+    "privacy": "in-browser",
+    "privacyNote": "What you send is kept only long enough to answer it, as the contact page says.",
+    "inputs": [
+      {
+        "id": "email",
+        "kind": "text",
+        "label": "Your email",
+        "required": true
+      },
+      {
+        "id": "topic",
+        "kind": "select",
+        "label": "What it is about",
+        "required": true,
+        "options": [
+          {
+            "value": "wrong-result",
+            "label": "A result that looks wrong"
+          },
+          {
+            "value": "missing-feature",
+            "label": "A missing feature or a broken page"
+          },
+          {
+            "value": "billing",
+            "label": "Billing, plans and refunds"
+          },
+          {
+            "value": "privacy",
+            "label": "Privacy and deletion"
+          }
+        ]
+      },
+      {
+        "id": "message",
+        "kind": "text",
+        "label": "Your message",
+        "required": true
+      }
+    ],
+    "outputs": [
+      {
+        "kind": "text",
+        "label": "Message status"
+      }
+    ],
+    "states": {
+      "idle": "Nothing typed yet; the status line says which of the three is needed.",
+      "working": "'Sending your message…' while the form posts.",
+      "success": "'Message sent. A reply comes to the email you gave.'",
+      "error": "'Not sent: what failed. Your text is still here — try again.'",
+      "empty": "The form opens empty; no sample message is pre-filled."
+    },
+    "validation": [
+      {
+        "id": "email-shape",
+        "rule": "email must contain @ and a dot in the domain",
+        "message": "That email address looks incomplete."
+      },
+      {
+        "id": "message-len",
+        "rule": "message must be at least 10 characters after trimming",
+        "message": "Add a sentence or two so we can answer."
+      }
+    ],
+    "limits": {
+      "maxInputBytes": 8192,
+      "notes": "Message text is capped at 4,000 characters; the status line names the limit if it is hit."
+    },
+    "telemetry": [
+      "contact-message-run"
+    ]
+  }
+],
+  "toolSpecs": [],
+  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":["formula"],"requiresAuth":true,"requiresBilling":true},
+  "publicSalesAllowed": true,
+  "freeFirstLaunch": null,
+  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "demandSelectionHash": "585e1cffdb886d05d94b8c06273181fbf7548132b8a9dd266ad37b9f30cc588d",
+  "assetPlan": [
+  {
+    "path": "/images/entities/threshold-subs.svg",
+    "subject": "Subscribers",
+    "purpose": "",
+    "alt": "Subscribers",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "threshold-subs",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/threshold-uploads.svg",
+    "subject": "Public uploads in the last 90 days",
+    "purpose": "",
+    "alt": "Public uploads in the last 90 days",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "threshold-uploads",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/threshold-watch-hours.svg",
+    "subject": "Watch hours in the last 12 months",
+    "purpose": "",
+    "alt": "Watch hours in the last 12 months",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "threshold-watch-hours",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/threshold-shorts-views.svg",
+    "subject": "Shorts views in the last 90 days",
+    "purpose": "",
+    "alt": "Shorts views in the last 90 days",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "threshold-shorts-views",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/threshold-existing-partners.svg",
+    "subject": "Channels already in the program",
+    "purpose": "",
+    "alt": "Channels already in the program",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "threshold-existing-partners",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/tier-comparison-channels.svg",
+    "subject": "Saved channels",
+    "purpose": "",
+    "alt": "Saved channels",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "tier-comparison-channels",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/tier-comparison-checks.svg",
+    "subject": "Checks a month",
+    "purpose": "",
+    "alt": "Checks a month",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "tier-comparison-checks",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/tier-comparison-history.svg",
+    "subject": "History kept",
+    "purpose": "",
+    "alt": "History kept",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "tier-comparison-history",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/tier-comparison-alerts.svg",
+    "subject": "Email alerts a month",
+    "purpose": "",
+    "alt": "Email alerts a month",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "tier-comparison-alerts",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  }
+],
+  "recipeCss": ":root{--background:#F3C53B;--surface:#FFFFFF;--surface-alt:#FBEFC4;--text:#17181C;--accent:#17181C;--on-accent:#F3C53B;--secondary:#0E6B45;--line:#17181C;--radius:14px;--radius-sm:9px;--radius-fig:12px;--display:'Big Shoulders Display','Arial Narrow',sans-serif;--body:'Barlow','Helvetica Neue',Arial,sans-serif}\nhtml{background:var(--background)}\nbody{background:var(--background);color:var(--text);font-family:var(--body);font-size:17px;line-height:1.62;-webkit-font-smoothing:antialiased}\nh1,h2{font-family:var(--display);font-weight:700;letter-spacing:-0.01em;line-height:1.02;color:var(--text);text-wrap:balance}\nh1{font-size:clamp(34px,4.4vw,54px)}\nh2{font-size:clamp(26px,2.4vw,34px)}\nh3{font-family:var(--body);font-weight:600;font-size:19px;line-height:1.32;letter-spacing:0}\np{text-wrap:pretty;font-size:17px}\na{color:var(--text);text-decoration-thickness:2px;text-underline-offset:3px}\na:hover{text-decoration-thickness:3px}\n:focus-visible{outline:3px solid var(--text);outline-offset:2px;border-radius:2px}\n.ss-hero{background:var(--background)}\n.ss-hero-intro p{font-size:18px;line-height:1.6}\n.ss-tool{background:var(--surface);border:2px solid var(--line);border-radius:var(--radius)}\n.ss-field-label{font-weight:600;font-size:15px;letter-spacing:0}\n.ss-field-control input,.ss-field-control select{background:var(--surface);color:var(--text);border:2px solid var(--line);border-radius:var(--radius-sm);min-height:48px;padding:0 12px;font:600 17px var(--body);font-variant-numeric:tabular-nums}\n.ss-field-control input::placeholder{color:#6E6A5E}\n.ss-field-control input:hover,.ss-field-control select:hover{background:#FDF8E8;border-color:#000000}\n.ss-field-control input:focus-visible,.ss-field-control select:focus-visible{outline:3px solid var(--text);outline-offset:2px}\n.ss-primary{background:var(--accent);color:var(--on-accent);border:2px solid var(--accent);border-radius:var(--radius-sm);min-height:52px;padding:0 26px;font:700 17px var(--body);cursor:pointer;transition:background 160ms cubic-bezier(0.2,0.7,0.2,1),transform 120ms ease}\n.ss-primary:hover{background:#000000;border-color:#000000}\n.ss-primary:active{transform:translateY(1px)}\n.ss-primary[aria-disabled='true']{background:#5A564C;border-color:#5A564C;color:#F3EAD0;cursor:not-allowed}\n.ss-secondary{background:var(--surface);color:var(--text);border:2px solid var(--line);border-radius:var(--radius-sm);min-height:46px;padding:0 18px;font:600 16px var(--body);cursor:pointer}\n.ss-secondary:hover{background:var(--surface-alt)}\n.ss-tool-more summary{min-height:44px;display:flex;align-items:center;font-weight:600;cursor:pointer}\n.ss-section{background:var(--surface)}\n.ss-band{background:var(--surface-alt)}\n.ypp-result{border-top:2px solid var(--line)}\n.ypp-door{background:var(--surface-alt);border-radius:var(--radius-fig)}\n.ypp-verdict{font-family:var(--display);font-weight:700;font-size:34px;line-height:1;letter-spacing:-0.01em}\n.ypp-verdict[data-v='pass']{color:var(--secondary)}\n.ypp-verdict[data-v='fail']{color:var(--text)}\n.ypp-verdict[data-v='unknown']{color:#5A564C}\n.ypp-gap{font-weight:600;font-variant-numeric:tabular-nums}\n.ypp-bar-track{fill:var(--surface);stroke:var(--text);stroke-width:2}\n.ypp-bar-fill{fill:var(--text)}\n.ypp-bar-gap{fill:var(--background)}\n.ypp-bar-tick{stroke:var(--text);stroke-width:2}\n.ypp-date{font-weight:600}\ntable{border-collapse:collapse;font-variant-numeric:tabular-nums}\nth{font-family:var(--body);font-weight:600;text-align:left;border-bottom:2px solid var(--line);padding:10px 12px}\ntd{padding:10px 12px;vertical-align:top}\ntbody tr:nth-child(even){background:var(--surface-alt)}\ndetails{background:transparent;border:0}\ndetails summary{min-height:48px;display:flex;align-items:center;cursor:pointer;font-weight:600;font-size:19px}\ndetails>*:not(summary){font-size:17px;line-height:1.62}\n.ypp-closing{background:var(--text);color:#F3EAD0;border-radius:var(--radius)}\n.ypp-closing a{color:var(--on-accent);text-decoration-thickness:2px}\n.ypp-closing a:hover{color:#FFFFFF}\n.ss-footer{background:var(--text);color:#F3EAD0}\n.ss-footer a{color:#F3EAD0}\nfigure{margin:0}\nfigure img{border-radius:var(--radius-fig)}\nimg,svg{max-width:100%;height:auto}\n@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}",
+  "qualityData": {"cloudUploads":false,"retentionDays":0,"donation":false},
+  "qualityContractVersion": "site-factory-v2.1@2.1.0",
+  "runtimeCapabilityTruth": {
+  "executableCapabilityIds": [
+    "subscriber-date-weeks",
+    "contact-message"
+  ],
+  "authE2E": true,
+  "billingE2E": false,
+  "backendMode": "WORKER_REQUIRED"
+},
+  "fontLinks": ["https://fonts.googleapis.com/css2?family=Barlow:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@400;700&display=swap"],
+  "ogImage": null,
+  "brandLogo": "/brand/logo.svg",
+  "footerGroups": [
+  {
+    "title": "The checker",
+    "links": [
+      {
+        "label": "Monetization Checker",
+        "href": "/"
+      },
+      {
+        "label": "Pricing",
+        "href": "/pricing/"
+      },
+      {
+        "label": "Contact",
+        "href": "/contact/"
+      }
+    ]
+  },
+  {
+    "title": "Legal",
+    "links": [
+      {
+        "label": "Privacy",
+        "href": "/privacy/"
+      },
+      {
+        "label": "Terms",
+        "href": "/terms/"
+      },
+      {
+        "label": "Cookies",
+        "href": "/cookies/"
+      },
+      {
+        "label": "Refund policy",
+        "href": "/refund/"
+      }
+    ]
+  }
+],
+  "footerNote": "Channel Monetization Checker is an independent site and is not affiliated with, endorsed by, or sponsored by YouTube or Google. Every verdict is arithmetic on the four numbers you enter, not an official YouTube decision."
+}

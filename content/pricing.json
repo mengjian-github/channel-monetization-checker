@@ -1,0 +1,201 @@
+{
+  "title": "Pricing — Check a YouTube channel every day",
+  "description": "Four plans for watching a channel's progress toward 1,000 subscribers and 8,000 watch hours. Daily checks, history, and email alerts. Cancel anytime.",
+  "h1": "Pricing for a YouTube monetization tracker",
+  "heroText": "Every plan runs the same check on a channel's public numbers: the subscriber count, the public uploads, and how far the channel is from the two Partner Program thresholds. Plans differ in how many channels you watch, how far back the history goes, and how many email alerts you get.",
+  "ctas": [
+    {
+      "label": "See the free checker",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Subscribe to Tracker",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "tracker",
+      "provider": "stripe"
+    },
+    {
+      "label": "Subscribe to Pro",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "pro",
+      "provider": "stripe"
+    }
+  ],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "Plans",
+      "body": "Four plans, billed yearly or monthly. Every paid plan checks each saved channel daily and records what changed.",
+      "items": [
+        {
+          "title": "Tracker",
+          "body": "10 saved channels, 365 days of history, 10 email alerts a month. $4.99 a month, or $39 a year. First month $1.99 for new customers, then $4.99/mo — cancel anytime."
+        },
+        {
+          "title": "Pro",
+          "body": "50 saved channels, 1,095 days of history, 100 email alerts a month. $12.99 a month, or $129 a year. Built for people watching a roster of channels."
+        }
+      ]
+    },
+    {
+      "id": "comparison",
+      "title": "What separates the plans",
+      "body": "A channel you save carries its own history and alerts. The only differences between plans are how many channels, how much history and how many alerts.",
+      "table": {
+        "caption": "Plan comparison",
+        "columns": [
+          "Tracker",
+          "Pro"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Saved channels",
+              "10"
+            ],
+            "status": "working",
+            "recordKey": "tier-comparison-channels",
+            "evidenceRefs": [
+              "ev_116"
+            ],
+            "observedAt": "2026-12-30",
+            "sourceUrl": "https://monetizationkit.com/"
+          },
+          {
+            "cells": [
+              "Checks a month",
+              "No cap"
+            ],
+            "status": "working",
+            "recordKey": "tier-comparison-checks",
+            "evidenceRefs": [
+              "ev_116"
+            ],
+            "observedAt": "2026-12-30",
+            "sourceUrl": "https://monetizationkit.com/"
+          },
+          {
+            "cells": [
+              "History kept",
+              "365 days"
+            ],
+            "status": "working",
+            "recordKey": "tier-comparison-history",
+            "evidenceRefs": [
+              "ev_116"
+            ],
+            "observedAt": "2026-12-30",
+            "sourceUrl": "https://monetizationkit.com/"
+          },
+          {
+            "cells": [
+              "Email alerts a month",
+              "10"
+            ],
+            "status": "working",
+            "recordKey": "tier-comparison-alerts",
+            "evidenceRefs": [
+              "ev_116"
+            ],
+            "observedAt": "2026-12-30",
+            "sourceUrl": "https://monetizationkit.com/"
+          }
+        ]
+      }
+    }
+  ],
+  "faq": [
+    {
+      "question": "When is my card charged?",
+      "answer": "Every monthly plan renews on the same day each month, and a yearly plan renews once a year, until you cancel. Checkout is handled by Stripe."
+    },
+    {
+      "question": "Can I cancel at any time?",
+      "answer": "Yes. Cancelling stops the next renewal; the plan keeps running until the end of the period you already paid for. The channels you saved and their history stay with the account."
+    },
+    {
+      "question": "How does switching plans work?",
+      "answer": "Cancel the old plan and start the new one from this page. The saved channels and their history carry over, and the channel limit changes to the new plan's from the next cycle."
+    },
+    {
+      "question": "Is there a refund?",
+      "answer": "A first charge is refunded in full if you write in within 14 days of that charge. The terms are on the [refund policy](/refund/) page."
+    },
+    {
+      "question": "Does the tool still need the channel's public numbers?",
+      "answer": "Yes at the start. A channel that shows no subscriber count, or no list of public uploads, cannot be checked — 0 subscribers to 1,000 subscribers is not readable there. Opening the YouTube Studio page of your own channel shows the count when the public page cannot be read."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://site.example/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Pricing",
+            "item": "https://site.example/pricing/"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "When is my card charged?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Every monthly plan renews on the same day each month, and a yearly plan renews once a year, until you cancel. Checkout is handled by Stripe."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I cancel at any time?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Cancelling stops the next renewal; the plan keeps running until the end of the period you already paid for. The channels you saved and their history stay with the account."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does switching plans work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Cancel the old plan and start the new one from this page. The saved channels and their history carry over, and the channel limit changes to the new plan's from the next cycle."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is there a refund?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A first charge is refunded if you write in within 14 days of it. The details are on the refund policy page."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does the tool still need the channel's public numbers?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes at the start. A channel that shows no subscriber count, or no list of public uploads, cannot be checked. Opening the YouTube Studio page of your own channel shows the count when the public page cannot be read."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
