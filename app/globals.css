@@ -59,6 +59,14 @@ body { margin: 0; }
 
 /* ---- Footer ---- */
 .ss-footer { background: var(--text); color: #F3EAD0; margin-top: 0; }
+.ss-footer.ss-lines { background: var(--text); color: #F3EAD0; }
+.ss-footer.ss-lines h2, .ss-footer.ss-lines h3, .ss-footer.ss-lines p, .ss-footer.ss-lines li, .ss-footer.ss-lines a, .ss-footer.ss-lines span { color: #F3EAD0; }
+.ss-footer.ss-lines .ss-footer-columns { display: flex; flex-wrap: wrap; gap: 32px 56px; padding: 40px 0 12px; }
+.ss-footer.ss-lines .ss-footer-columns > div { min-width: 150px; }
+.ss-footer.ss-lines .ss-footer-columns h2 { font-family: var(--body); font-weight: 700; font-size: 14px; margin: 0 0 10px; }
+.ss-footer.ss-lines .ss-footer-columns ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.ss-footer.ss-lines .ss-footer-columns a { text-decoration: none; }
+.ss-footer.ss-lines .ss-footer-columns a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
 .site-footer-inner { max-width: 1200px; margin: 0 auto; padding: 44px 20px 30px; }
 .site-footer-top { display: flex; flex-wrap: wrap; gap: 32px 56px; align-items: flex-start; }
 .site-footer-brand { display: flex; align-items: center; gap: 10px; font-family: var(--display); font-weight: 700; font-size: 22px; color: #F3EAD0; text-decoration: none; max-width: 300px; }

@@ -383,6 +383,15 @@ export async function handleSiteApi(request, env, ctx) {
     );
   }
 
+  // The unified Google broker is mounted by the kit before this handler when
+  // its secrets are bound. When it is not, a signed-out config answers plainly
+  // (no sign-in button) instead of falling through to an asset miss.
+  if (path === "/api/auth/config" && request.method === "GET") {
+    return json({ sign_in_ready: false, unified_broker: false }, 200);
+  }
+  if (path === "/api/auth/me" && request.method === "GET") {
+    return json({ signedIn: false }, 401);
+  }
   if (path === "/api/_site/events") {
     try {
       return await handleEvents(request, env);
