@@ -221,14 +221,8 @@ async function handleCheckout(request, env, ctx, url, session) {
       "<p>Payments are not connected on this site yet. The free checker works without an account.</p>",
     );
   }
-  if (!session) {
-    const target = url.pathname + url.search;
-    const start = "/api/auth/google/start?next=" + encodeURIComponent(target);
-    if (wantsHtml(request)) {
-      return new Response(null, { status: 302, headers: { Location: start, "Cache-Control": "no-store" } });
-    }
-    return json({ error: "not_signed_in", signIn: start }, 401);
-  }
+  // Guest checkout: the order is bound to the provider checkout session and
+  // claimed by the buyer's email on return, webhook or first sign-in.
   const tier = TIERS[planId];
   const priceId = await resolvePrice(env, k.key, planId);
   if (!priceId) {
@@ -242,7 +236,8 @@ async function handleCheckout(request, env, ctx, url, session) {
   }
   const now = new Date().toISOString();
   const orderId = randomId("ord_");
-  const userId = "usr_" + session.user_sub;
+  const userSub = session ? session.user_sub : null;
+  const userId = session ? "usr_" + session.user_sub : null;
   try {
     await env.DB.prepare(
       "INSERT INTO orders(id,project_id,provider,mode,tier,tier_id,billing_period,amount_usd,currency,status,user_sub,user_id,user_email,created_at,updated_at) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
@@ -258,9 +253,9 @@ async function handleCheckout(request, env, ctx, url, session) {
         tier.price_usd,
         "usd",
         "pending",
-        session.user_sub,
+        userSub,
         userId,
-        session.user_email || null,
+        session?.user_email || null,
         now,
         now,
       )
@@ -275,24 +270,24 @@ async function handleCheckout(request, env, ctx, url, session) {
     success_url: `${origin}/api/pay/return?session_id={CHECKOUT_SESSION_ID}`,
     cancel_url: `${origin}/pricing/?checkout=canceled`,
     client_reference_id: orderId,
-    customer_email: session.user_email || undefined,
+    customer_email: session ? session.user_email || undefined : undefined,
     line_items: [{ price: priceId, quantity: 1 }],
     metadata: {
       order_id: orderId,
       project_id: env.SHIPSITE_PROJECT_ID || "",
       tier_id: planId,
-      user_sub: session.user_sub,
+      user_sub: userSub || "",
     },
     subscription_data: {
       metadata: {
         order_id: orderId,
         project_id: env.SHIPSITE_PROJECT_ID || "",
         tier_id: planId,
-        user_sub: session.user_sub,
+        user_sub: userSub || "",
       },
     },
   };
-  if (planId === "tracker" && tier.intro_usd && env.PAYMENT_COUPON_TRACKER_INTRO) {
+  if (session && planId === "tracker" && tier.intro_usd && env.PAYMENT_COUPON_TRACKER_INTRO) {
     try {
       const prior = await env.DB.prepare(
         "SELECT COUNT(*) AS n FROM orders WHERE user_sub=? AND status='paid'",
@@ -663,7 +658,7 @@ async function handlePortal(request, env, url) {
     return htmlOrJson(request, 503, "payment_not_configured", "Billing portal is not connected", "<p>Billing management is not connected yet.</p>");
   }
   if (!session) {
-    const start = "/api/auth/google/start?next=" + encodeURIComponent(url.pathname);
+    const start = "/api/auth/google/start?returnTo=" + encodeURIComponent(url.pathname);
     if (wantsHtml(request)) return new Response(null, { status: 302, headers: { Location: start, "Cache-Control": "no-store" } });
     return json({ error: "not_signed_in", signIn: start }, 401);
   }

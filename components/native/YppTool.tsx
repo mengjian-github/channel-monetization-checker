@@ -410,6 +410,7 @@ export function YppTool() {
           <button
             type="submit"
             className="ss-primary"
+            data-jtbd-action="check"
             aria-disabled={!ready || state === "working" ? "true" : undefined}
             aria-busy={state === "working" ? "true" : undefined}
           >

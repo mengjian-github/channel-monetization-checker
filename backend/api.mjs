@@ -377,15 +377,6 @@ export async function handleSiteApi(request, env, ctx) {
   const path = url.pathname;
   if (!path.startsWith("/api/")) return null;
 
-  // A browser opening an API address gets a readable page, not raw JSON.
-  if (request.method === "GET" && wantsHtml(request)) {
-    return htmlPage(
-      "Channel Monetization Checker",
-      "<p>This address belongs to the site's own API and is used by its pages.</p><p>Open the checker to look up a channel instead.</p>",
-      200,
-    );
-  }
-
   // The unified Google broker is mounted by the kit before this handler when
   // its secrets are bound. When it is not, a signed-out config answers plainly
   // (no sign-in button) instead of falling through to an asset miss.
@@ -418,6 +409,15 @@ export async function handleSiteApi(request, env, ctx) {
   if (path === "/api/channels" || path.startsWith("/api/channels/")) {
     const seg = path.split("/").filter(Boolean); // ["api","channels",id?,action?]
     return handleChannels(request, env, seg.slice(1));
+  }
+
+  // A browser opening an unknown API address gets a readable page, not raw JSON.
+  if (request.method === "GET" && wantsHtml(request)) {
+    return htmlPage(
+      "Channel Monetization Checker",
+      "<p>This address belongs to the site's own API and is used by its pages.</p><p>Open the checker to look up a channel instead.</p>",
+      200,
+    );
   }
 
   return null;
