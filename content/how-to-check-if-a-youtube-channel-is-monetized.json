@@ -1,0 +1,160 @@
+{
+  "title": "How to Check If a YouTube Channel Is Monetized (2026)",
+  "description": "What YouTube still shows publicly, what it removed in 2023, which Studio numbers to read, and how to turn them into an eligibility result on one screen.",
+  "h1": "How to Check If a YouTube Channel Is Monetized",
+  "heroText": "Since November 2023 a YouTube channel page carries no public monetization flag, and watch hours were never public at all. So the short answer to how to check if a YouTube channel is monetized is this: from outside the channel, nobody can read the status — not you, not a checker. Every public clue is an inference. The one definitive check runs through the channel owner's own YouTube Studio → Earn screen: copy the four figures it reports, enter them in the checker on the home page, and read them against today's Partner Program thresholds and the thresholds that apply from February 1, 2027.",
+  "ctas": [
+    {
+      "label": "Check your numbers in the home checker",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "public-pages",
+      "title": "What a channel's public pages show, and what they no longer show",
+      "body": "Keep two columns in your head before you open anything, because most confident answers about a channel's status come from reading one column as if it were the other. One column is what anyone can see on the channel page or in the app. The other is what only the owner can see in YouTube Studio. Everything that decides eligibility except the subscriber count sits in that second column, and since November 2023 the first column states nothing about monetization directly either.\n\nThat is why a question like how to check if a YouTube channel is monetized from the outside is really a question about which column you have access to. If the channel is not yours, you are reading clues and inferring. If it is yours, you are reading the record itself.",
+      "items": [
+        {
+          "title": "Still public: subscribers, uploads, views",
+          "body": "Where the owner has left it visible, a channel page shows the subscriber count, the videos and Shorts published publicly, their view counts and dates, the description, links and banner. That is the whole public record — a handful of counters and a list of uploads."
+        },
+        {
+          "title": "Never public: watch hours, Shorts views in a window, anything in Earn",
+          "body": "Watch hours over the last 12 months and Shorts views over the last 90 days exist only on the owner's Earn screen. They were never published on the channel page, so no link, extension or checker can read them off a channel, however the tool is advertised."
+        },
+        {
+          "title": "Removed in November 2023: the monetization flag",
+          "body": "Channel pages used to carry a monetization flag — a direct public yes or no. YouTube removed it in November 2023. The one straight answer that used to exist is gone, which is why everything left is a clue to weigh rather than a verdict to quote."
+        },
+        {
+          "title": "No measured sample exists",
+          "body": "Nobody has published a measured sample of how often the remaining public clues match a channel's real status. Treat any claim that a clue is right most of the time as unverified — including any such claim made by a checker, this one included."
+        }
+      ]
+    },
+    {
+      "id": "public-signals",
+      "title": "Four public clues that point at monetization, and how each one misleads",
+      "body": "Each of these is a real thing you can see on or around a channel, and each is worth weighing. None is a verdict, and the flag removed in November 2023 — the clue that used to settle the question outright — is the one no longer available. What is left is what you see here, which is why a careful reading of how to check if a YouTube channel is monetized from outside ends at the same wall every time: the clues can raise or lower your confidence, and stop there.",
+      "items": [
+        {
+          "title": "Ads playing before or during a video",
+          "body": "The ad you see is chosen for you, not for the channel: your country, your device, your consent choices and the advertiser's targeting all decide it. Two viewers watching the same upload can get different results, so an ad in your feed does not tell you who is being paid, and no ad in your feed says even less."
+        },
+        {
+          "title": "A Join button or channel memberships",
+          "body": "Memberships are fan funding, and the level that opens fan funding sits lower than the level that opens ads. That lower level is also not offered in every country where the program is open. A Join button therefore shows that some level was reached somewhere you can see it — not that the channel earns from advertising."
+        },
+        {
+          "title": "A subscriber count and upload pace that look like plenty",
+          "body": "A channel past a thousand subscribers posting every week looks like a lock. But the two lines you cannot see — watch hours and Shorts views — were never public, so nothing on the page tells you whether they are met. Visible counters can clear the line you can read while the channel still stands nowhere near the ones you can't."
+        },
+        {
+          "title": "The creator's own words",
+          "body": "A description that invites business enquiries, a community post thanking members, a video line about the channel 'being monetized' — these are self-reports. They go stale, they can describe a second channel, and they can mean fan funding rather than ad revenue. Nobody verifies them, which is exactly why they are easy to find and weak to rely on."
+        }
+      ]
+    },
+    {
+      "id": "studio-check",
+      "title": "The one definitive check: your own Studio → Earn screen",
+      "body": "If the channel is yours, the guessing stops. Sign in to YouTube Studio for that channel, open Earn in the left menu, and let the page finish loading. Earn reports the four figures the checker takes as input; read them off that screen rather than converting anything yourself, and do not substitute numbers from the public page, because two of the four do not exist there.\n\nType the four figures into the checker on the home page and it measures them against both levels of the YouTube Partner Program side by side: the level that applies today and the level that applies from February 1, 2027. The result shows which lines pass, which are short and by how much, and a line telling you what it could not read. The arithmetic runs in your browser on the figures you type; the checker never reads a channel page and never contacts a channel on your behalf.",
+      "items": [
+        {
+          "title": "Subscribers",
+          "body": "The current subscriber count on the channel, as Studio shows it. Unit: people. This is the only one of the four that also appears on the public page, and only when the owner has left it visible."
+        },
+        {
+          "title": "Public uploads in the last 90 days",
+          "body": "A count of what you have made public in that moving window. Read it from Studio rather than counting the public upload list by eye. Unit: uploads."
+        },
+        {
+          "title": "Watch hours in the last 12 months",
+          "body": "Hours of public watch time across the trailing 12 months. Unit: hours. This figure has never been public, so it can only come from the owner."
+        },
+        {
+          "title": "Shorts views in the last 90 days",
+          "body": "Views on your Shorts in the trailing 90 days. Unit: views. This is the alternate route to a level rather than a requirement in its own right."
+        }
+      ]
+    },
+    {
+      "id": "cleared-threshold",
+      "title": "Why clearing the numbers can still leave a channel ineligible",
+      "body": "A pass line in a calculator is not an approval. It means the channel is worth applying with, not that YouTube will say yes. Four things sit outside any arithmetic, and each one has turned a channel away with its counters in order.",
+      "items": [
+        {
+          "title": "The 500 level is not offered in every country",
+          "body": "The lower level of the program does not exist everywhere the program is open, including some countries creators assume are covered. If it is not offered where the channel is, clearing its lines buys nothing; only the level above counts."
+        },
+        {
+          "title": "The monetization policies on reused and repetitive content",
+          "body": "Reuploading other people's material, or posting near-identical content at volume, fails the reused-content policy however good the numbers look. The policy is judged on the content itself, never on the counters."
+        },
+        {
+          "title": "An active Community Guidelines strike",
+          "body": "A strike stands in the way of the program for as long as it is active, whatever the subscriber count, watch hours or Shorts views say. The arithmetic has no field for it, so the result cannot reflect it."
+        },
+        {
+          "title": "YouTube reviews the channel",
+          "body": "The numbers decide who gets reviewed, not who gets in. YouTube reviews the channel before admitting it, and can decline or remove a channel afterwards. The checker can tell you whether the review is worth asking for; it cannot speak for the reviewer."
+        }
+      ]
+    },
+    {
+      "id": "worked-example",
+      "title": "Worked example: 780 subscribers, 2,140 watch hours, 412 Shorts views",
+      "body": "Here is the arithmetic done by hand so you can redo it with your own figures. The channel in the example is invented; the thresholds are not. Today the ladder has two rungs — the lower one at 500 subscribers with 3,000 watch hours in 12 months or 3 million Shorts views in 90 days, and the upper one at 1,000 subscribers with 4,000 hours or 10 million Shorts views. From February 1, 2027 the rung this example aims at reads 1,000 subscribers with 8,000 watch hours in 12 months or 20 million Shorts views in 90 days.\n\nThe thresholds come from the checker's own threshold table, which carries a source link and a check date on each row. The fourth input, public uploads in the last 90 days, is left out of the example on purpose: it is a count you read from your own Studio, not one to invent for a worked sum, and the checker compares your count against the uploads line in that table.",
+      "items": [
+        {
+          "title": "Subscribers: 780 against 500 today, 1,000 from February 1, 2027",
+          "body": "780 − 500 = 280 over the line today, so this row passes with 280 to spare. Against the 2027 line: 1,000 − 780 = 220 short. Note that 780 is also below the 1,000-subscriber rung that exists today, so on subscribers alone the example reaches the lower level now and nothing higher."
+        },
+        {
+          "title": "Watch hours: 2,140 against 3,000 today, 8,000 from February 1, 2027",
+          "body": "3,000 − 2,140 = 860 hours short today. 8,000 − 2,140 = 5,860 hours short under the 2027 line. Unit: hours of public watch time in the trailing 12 months. Watch hours are an either/or with Shorts views, so this row does not block the lower level by itself — the Shorts row shows the other half of that either/or is not met either."
+        },
+        {
+          "title": "Shorts views: 412 against 3 million today, 20 million from February 1, 2027",
+          "body": "3,000,000 − 412 = 2,999,588 short today; 20,000,000 − 412 = 19,999,588 short under the 2027 line. Unit: views in the trailing 90 days. Shorts are a route, not a requirement, so this is the row to discount first: the channel can qualify through watch hours instead."
+        },
+        {
+          "title": "The result the checker prints",
+          "body": "Enter those three figures and the result reads: not eligible today — subscriber row passes, watch-hour row short by 860, Shorts row short by 2,999,588, uploads row unread — and not eligible from February 1, 2027, with all three rows short: subscribers by 220, watch hours by 5,860, Shorts views by 19,999,588. One screen, both levels, and every gap printed beside the input it came from."
+        },
+        {
+          "title": "What this worked example cannot tell you, and what to check if it disagrees with your own",
+          "body": "The sums test numbers only. They cannot see the reused-content review, an active Community Guidelines strike, or whether the lower level is offered in the channel's country, and because the uploads count is missing the result here is not a completed check. If your own figures clear every row and Studio still says you are not eligible, work through the four items in the section above before suspecting the arithmetic; if a row you expected to pass shows as short, re-read that figure from Earn rather than from the public page, since watch hours and Shorts views do not appear there."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is this channel monetized?",
+      "answer": "No public page can answer that since November 2023, when YouTube took the monetization flag off channel pages. You can weigh the four public clues and form an inference, but to get a real result the channel has to be yours, or its owner has to read you the four figures from Studio → Earn so you can enter them in the [checker on the home page](/)."
+    },
+    {
+      "question": "How do I tell if a YouTube channel is monetized when it isn't mine?",
+      "answer": "Only by inference. Subscribers, public uploads and view counts are visible; watch hours and Shorts views were never public, and the old channel-page flag is gone. Ads, a Join button and the creator's own statements are clues, not proof, and no measured sample exists of how often they match the true status. Any guide to how to check if a YouTube channel is monetized from outside ends at that limit."
+    },
+    {
+      "question": "How do I know if my own YouTube channel is monetized?",
+      "answer": "Open YouTube Studio for the channel, go to Earn, and read the four figures it reports: subscribers, public uploads in the last 90 days, watch hours in the last 12 months and Shorts views in the last 90 days. Enter them in the [home checker](/) and you get both program levels, today's and the one from February 1, 2027, with the gap on each line."
+    },
+    {
+      "question": "What changed in November 2023?",
+      "answer": "YouTube removed the public monetization flag that channel pages used to display. Before that, a channel page showed directly whether the channel was monetized; after it, nothing on the public page states the status. Watch hours were never shown publicly either, before or after."
+    },
+    {
+      "question": "Does the checker read a channel's monetization status?",
+      "answer": "No, and it does not claim to. It takes the four figures you type, compares them with the thresholds in its table — carrying a source link and a check date per row — and prints the gaps for both levels. It never reads a flag, and it does not pull data from a channel page."
+    },
+    {
+      "question": "Why isn't the 90-day upload count in the worked example?",
+      "answer": "Because it is the one input that has to come from your own Studio rather than from a made-up channel. The example uses three figures so every subtraction can be redone by hand; the checker still holds the uploads line in its table and compares your own count against it."
+    }
+  ]
+}

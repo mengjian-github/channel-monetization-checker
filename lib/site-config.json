@@ -207,12 +207,27 @@
       "copyContractRef": "copy:3c7b0ee0ecd71142e91a2c2090d11e961a71dfb7e66b7066f91fe5466458ec39",
       "verdict": "not_applicable",
       "lastModified": "2026-12-31"
+    },
+    {
+      "path": "/how-to-check-if-a-youtube-channel-is-monetized/",
+      "contentKey": "how-to-check-if-a-youtube-channel-is-monetized",
+      "role": "guide",
+      "title": "How to Check If a YouTube Channel Is Monetized (2026)",
+      "description": "What YouTube still shows publicly, what it removed in 2023, which Studio numbers to read, and how to turn them into an eligibility result on one screen.",
+      "index": true,
+      "navLabel": "How to check a channel",
+      "lastModified": "2026-12-31",
+      "canonical": "/how-to-check-if-a-youtube-channel-is-monetized/"
     }
   ],
   "nav": [
     {
       "label": "Monetization Checker",
       "href": "/"
+    },
+    {
+      "label": "How to check a channel",
+      "href": "/how-to-check-if-a-youtube-channel-is-monetized/"
     },
     {
       "label": "Pricing",
@@ -1567,6 +1582,10 @@
         {
           "label": "Monetization Checker",
           "href": "/"
+        },
+        {
+          "label": "How to check a channel",
+          "href": "/how-to-check-if-a-youtube-channel-is-monetized/"
         },
         {
           "label": "Pricing",
