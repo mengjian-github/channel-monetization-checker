@@ -48,11 +48,9 @@ export default function LegalLayout({
             ) : null}
           </div>
         </section>
-        <article>
-          {c.sections.map((s, i) => (
-            <SectionBlock key={s.id ?? i} section={s} tone={i % 2 === 0 ? "white" : "band"} />
-          ))}
-        </article>
+        {c.sections.map((s, i) => (
+          <SectionBlock key={s.id ?? i} section={s} tone={i % 2 === 0 ? "white" : "band"} />
+        ))}
         <section className="pg-legal-end">
           <div className="cmc-inner pg-hero-narrow">
             <a className="pg-btn pg-btn-primary" href="/">

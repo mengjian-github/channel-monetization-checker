@@ -203,13 +203,14 @@ a.ss-secondary { background: var(--surface); }
 /* --- Shared section + prose system --- */
 .cmc-inner { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 24px; box-sizing: border-box; }
 .cmc-section { padding: 56px 0; background: var(--surface); }
-.cmc-section.ss-band, .cmc-band { background: var(--surface-alt); }
+.cmc-section.cmc-tone-band, .cmc-section.cmc-tone-yellow, .cmc-band { background: var(--surface-alt); }
+.cmc-section.cmc-tone-yellow { background: var(--background); }
 .cmc-section h2 { margin: 0 0 18px; }
 .cmc-prose { max-width: 70ch; }
 .cmc-prose p { margin: 0 0 14px; }
 .cmc-items { list-style: none; margin: 0; padding: 0; display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
 .cmc-items li { background: var(--surface-alt); border-radius: var(--radius-fig); padding: 18px 20px; }
-.cmc-section.ss-band .cmc-items li { background: var(--surface); }
+.cmc-section.cmc-tone-band .cmc-items li, .cmc-section.cmc-tone-yellow .cmc-items li { background: var(--surface); }
 .cmc-items h3 { margin: 0 0 6px; }
 .cmc-steps { margin: 0; padding: 0; list-style: none; display: grid; gap: 16px; counter-reset: cmcstep; }
 .cmc-steps li { display: flex; gap: 14px; }
@@ -220,8 +221,8 @@ a.ss-secondary { background: var(--surface); }
 .cmc-table-wrap, .ss-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; max-width: 100%; }
 .cmc-table-wrap table, .pricing-table { width: 100%; min-width: 640px; background: var(--surface); border: 2px solid var(--line); border-radius: var(--radius-sm); }
 .cmc-cta-row { margin: 22px 0 0; }
-.cmc-closing { background: var(--text); color: #F3EAD0; border-radius: var(--radius); margin: 0 auto 40px; max-width: 1072px; }
-.cmc-closing-inner { padding: 28px 24px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between; }
+.cmc-closing { background: var(--text); color: #F3EAD0; border-radius: 0; margin: 0; max-width: none; }
+.cmc-closing-inner { padding-block: 28px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between; }
 .cmc-closing-actions .ss-primary { background: var(--on-accent); color: var(--text); border-color: var(--on-accent); }
 .cmc-closing-actions .ss-primary:hover { background: #FFFFFF; border-color: #FFFFFF; }
 
@@ -320,24 +321,23 @@ a.ss-secondary { background: var(--surface); }
 .contact-status[data-state="error"] { color: #8A1B12; }
 
 /* ---- One content edge ----
-   The kit already places every child of main on the feature line (room width, inside the gutter),
-   so a container inside main fills its parent. Only the chrome (header/footer) is outside main
-   and takes the feature container geometry itself. */
-.site-header-inner, .site-footer-inner {
+   Every band (hero, section, closing) spans the full width of the page; its inner container is the
+   feature width (1200px) centred inside the fluid gutter — the same edge the header and footer use. */
+main > .home-hero, main > .cmc-section, main > .cmc-closing,
+main > .pg-hero, main > .page-hero, main > .pricing-hero, main > .pricing-main,
+main > .pg-legal-end {
+  grid-column: full;
+}
+.site-header-inner, .site-footer-inner,
+.cmc-inner, .home-hero-inner, .cmc-closing-inner {
   box-sizing: border-box;
   inline-size: min(var(--ss-feature), 100% - 2 * var(--ss-gutter));
-  max-inline-size: none;
   margin-inline: auto;
   padding-inline: 0;
+  max-width: none;
 }
-main .cmc-inner, main .home-hero-inner, main .cmc-closing, main .cmc-closing-inner {
-  box-sizing: border-box;
-  inline-size: 100%;
-  max-inline-size: none;
-  margin-inline: 0;
-  padding-inline: 0;
-}
-.cmc-closing-inner { box-sizing: border-box; max-inline-size: none; margin-inline: 0; padding-inline: 0; padding-block: 28px; }
+.pg-hero-narrow { max-width: 860px; }
+.cmc-closing-inner { padding-block: 28px; }
 .ss-skip {
   position: fixed; top: 12px; left: 12px; z-index: 200;
   background: var(--text); color: #F3EAD0; padding: 10px 16px; font-weight: 600;

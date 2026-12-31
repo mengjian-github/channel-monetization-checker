@@ -114,7 +114,11 @@ export function SectionBlock({
   faq?: RichFaq[];
 }) {
   const cls =
-    tone === "white" ? "cmc-section ss-section" : tone === "yellow" ? "cmc-section" : "cmc-section ss-band";
+    tone === "white"
+      ? "cmc-section cmc-tone-white"
+      : tone === "yellow"
+        ? "cmc-section cmc-tone-yellow"
+        : "cmc-section cmc-tone-band";
   const H = headingLevel === 3 ? "h3" : "h2";
   return (
     <section id={section.id} className={cls}>

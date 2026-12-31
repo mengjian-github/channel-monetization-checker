@@ -47,11 +47,9 @@ export default function ContactPage() {
             </div>
           </div>
         </section>
-        <article>
-          {c.sections.map((s, i) => (
-            <SectionBlock key={s.id ?? i} section={s} tone={i % 2 === 0 ? "white" : "band"} />
-          ))}
-        </article>
+        {c.sections.map((s, i) => (
+          <SectionBlock key={s.id ?? i} section={s} tone={i % 2 === 0 ? "white" : "band"} />
+        ))}
       </main>
       <SiteFooter config={cfg as never} />
     </>
