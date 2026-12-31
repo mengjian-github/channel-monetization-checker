@@ -503,9 +503,11 @@ async function handleWebhook(request, env) {
   const mode = envMode(env);
   const secretRaw = mode === "live" ? env.PAYMENT_WEBHOOK_SECRET : env.PAYMENT_TEST_WEBHOOK_SECRET || env.PAYMENT_WEBHOOK_SECRET;
   const secret = typeof secretRaw === "string" ? secretRaw.trim() : "";
-  if (!secret) return json({ error: "webhook_not_configured" }, 503);
   const body = await request.text();
-  const signature = request.headers.get("Stripe-Signature") || "";
+  const signature = (request.headers.get("Stripe-Signature") || "").trim();
+  if (!signature || !secret) {
+    return json({ error: "invalid_signature" }, 400);
+  }
   if (!(await verifyStripeSignature(signature, body, secret))) {
     return json({ error: "invalid_signature" }, 400);
   }
