@@ -55,11 +55,11 @@ export default function HomePage() {
         <section className="cmc-closing">
           <div className="cmc-closing-inner">
             <div className="cmc-closing-actions">
-              <a className="ss-primary" href="#check">
+              <a className="ss-secondary" href="#check">
                 {check.label}
               </a>
               {secondary ? (
-                <a className="ss-secondary" href={secondary.href}>
+                <a className="ss-quiet" href={secondary.href}>
                   {secondary.label}
                 </a>
               ) : null}

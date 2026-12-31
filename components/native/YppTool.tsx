@@ -339,7 +339,7 @@ export function YppTool() {
           </div>
           <div className="ypp-field ss-field-control">
             <label className="ss-field-label" htmlFor="ypp-uploads">
-              Public uploads (90 days)
+              Public uploads
             </label>
             <input
               id="ypp-uploads"
@@ -373,7 +373,7 @@ export function YppTool() {
           </div>
           <div className="ypp-field ss-field-control">
             <label className="ss-field-label" htmlFor="ypp-shorts">
-              Shorts views (90 days)
+              Shorts views
             </label>
             <input
               id="ypp-shorts"

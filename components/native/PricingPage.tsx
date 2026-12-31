@@ -4,13 +4,14 @@ import content from "@/content/pricing.json";
 import { uiStringsFor } from "@/lib/ui-strings";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import PricingPlans from "./PricingPlans";
-import { SectionBlock, RichText, RichFaqBlock, type RichFaq, type RichSection } from "./rich";
+import { SectionBlock, RichText, RichFaqBlock, RichTableBlock, type RichFaq, type RichTable, type RichSection } from "./rich";
 
 type PricingContent = {
   h1: string;
   heroText: string;
   sections: RichSection[];
   faq?: RichFaq[];
+  faqTable?: RichTable;
 };
 
 const c = content as unknown as PricingContent;
@@ -67,6 +68,7 @@ export default function PricingPage() {
           <section className="cmc-section cmc-band" id="faq">
             <div className="cmc-inner">
               <h2>Pricing questions</h2>
+              {c.faqTable ? <RichTableBlock table={c.faqTable} /> : null}
               <RichFaqBlock faq={c.faq} />
             </div>
           </section>
@@ -75,7 +77,7 @@ export default function PricingPage() {
         <section className="cmc-closing">
           <div className="cmc-closing-inner">
             <div className="cmc-closing-actions">
-              <a className="ss-primary" href="/#check">
+              <a className="ss-secondary" href="/#check">
                 {t.backToTool}
               </a>
             </div>

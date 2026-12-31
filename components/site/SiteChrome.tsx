@@ -11,6 +11,7 @@ export type ChromeConfig = {
   nav?: ChromeLink[];
   footerGroups?: { title: string; links: ChromeLink[] }[];
   footerNote?: string;
+  routes?: { path?: string; lastModified?: string }[];
 };
 
 const PLAN_NAMES: Record<string, string> = {
@@ -113,11 +114,24 @@ export function SiteHeader({
   );
 }
 
+const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+function formatUpdated(iso: string): string | null {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso.trim());
+  if (!m) return null;
+  const month = MONTHS[Number(m[2]) - 1];
+  const day = Number(m[3]);
+  if (!month || !day) return null;
+  return `${month} ${day}, ${m[1]}`;
+}
+
 export function SiteFooter({ config, currentPath, route }: { config: ChromeConfig; currentPath?: string; route?: string }) {
+  const pathname = usePathname();
   const brand = config.brandName ?? "Channel Monetization Checker";
   const groups = config.footerGroups ?? [];
-  void currentPath;
-  void route;
+  const rawPath = (currentPath ?? route ?? pathname ?? "/").split("#")[0].split("?")[0];
+  const here = rawPath === "/" || !rawPath.endsWith("/") ? (rawPath === "/" ? "/" : rawPath + "/") : rawPath;
+  const lm = (config.routes ?? []).find((r) => r.path === here)?.lastModified;
+  const updated = lm ? formatUpdated(lm) : null;
   return (
     <footer className="ss-footer">
       <div className="site-footer-inner">
@@ -141,6 +155,11 @@ export function SiteFooter({ config, currentPath, route }: { config: ChromeConfi
             ))}
           </div>
         </div>
+        {updated && lm ? (
+          <p className="site-footer-updated">
+            Last updated <time dateTime={lm}>{updated}</time>
+          </p>
+        ) : null}
         {config.footerNote ? <p className="site-footer-note">{config.footerNote}</p> : null}
         <p className="site-footer-legal">
           <a href="https://shipsite.ai" target="_blank" rel="noopener noreferrer">

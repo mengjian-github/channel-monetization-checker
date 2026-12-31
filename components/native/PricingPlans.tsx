@@ -19,7 +19,7 @@ type PaidPlan = {
 };
 
 const FREE_FEATURES = [
-  "Unlimited checks of both Partner Program thresholds",
+  "Check both Partner Program thresholds as often as you like",
   "Today's rules and the February 1, 2027 rules side by side",
   "Gap and projected date from your own growth rate",
   "No sign-in",
@@ -40,7 +40,7 @@ const PAID_PLANS: PaidPlan[] = [
       "10 saved channels checked every day",
       "365 days of history per saved channel",
       "10 email alerts a month when a channel nears a threshold",
-      "Unlimited checks of every channel you watch",
+      "Check every channel you watch as often as you like",
     ],
     recommended: true,
   },
@@ -76,21 +76,21 @@ function CheckoutButton({
 }) {
   if (planId === "free") {
     return (
-      <a className={primary ? "pg-btn pg-btn-primary" : "pg-btn"} href="/">
+      <a className={primary ? "ss-primary" : "ss-secondary"} href="/">
         {label}
       </a>
     );
   }
   if (!ready) {
     return (
-      <button type="button" className="pg-btn pg-btn-pending" disabled>
+      <button type="button" className="ss-secondary" disabled>
         Checkout not connected yet
       </button>
     );
   }
   return (
     <a
-      className={primary ? "pg-btn pg-btn-primary" : "pg-btn"}
+      className={primary ? "ss-primary" : "ss-secondary"}
       href={`/api/pay/checkout?plan=${planId}`}
       data-shipsite-checkout
       data-product={planId}
