@@ -409,6 +409,7 @@ export function YppTool() {
         <div className="ypp-actions">
           <button
             type="submit"
+            data-jtbd-action="check-channel"
             className="ss-primary"
             aria-disabled={!ready || state === "working" ? "true" : undefined}
             aria-busy={state === "working" ? "true" : undefined}
