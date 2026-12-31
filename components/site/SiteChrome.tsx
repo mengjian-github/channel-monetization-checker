@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { usePathname } from "next/navigation";
 import { AccountArea } from "@/components/AccountArea";
+import AnalyticsTags from "@/components/AnalyticsTags";
 
 export type ChromeLink = { label: string; href: string };
 export type ChromeConfig = {
@@ -51,6 +52,7 @@ export function SiteHeader({
   const nav = config.nav ?? [];
   return (
     <header className="site-header">
+      <AnalyticsTags />
       <div className="site-header-inner">
         <a className="site-brand" href="/">
           {config.brandLogo ? <img src={config.brandLogo} alt="" width={38} height={38} /> : null}

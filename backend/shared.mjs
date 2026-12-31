@@ -133,6 +133,26 @@ export function randomId(prefix) {
   return prefix + crypto.randomUUID().replace(/-/g, "");
 }
 
+// Server-only events are written by the Worker itself and carry an "evs_" id
+// with 16 lowercase hex characters; a browser can never create one.
+export const SERVER_ONLY_EVENTS = new Set([
+  "purchase",
+  "refund",
+  "checkout_started",
+  "checkout_completed",
+  "checkout_expired",
+  "payment_failed",
+  "paid_task",
+]);
+
+export function serverEventId() {
+  const bytes = new Uint8Array(8);
+  crypto.getRandomValues(bytes);
+  let hex = "";
+  for (const b of bytes) hex += b.toString(16).padStart(2, "0");
+  return "evs_" + hex;
+}
+
 export function readCookie(request, name) {
   const header = request.headers.get("Cookie") || "";
   for (const part of header.split(";")) {
@@ -217,7 +237,7 @@ export async function bumpUsage(env, subject, kind) {
 }
 
 export async function recordEvent(env, name, path, props, sid) {
-  if (!env.DB) return;
+  if (!env.DB) return false;
   try {
     const clean = {};
     for (const [k, v] of Object.entries(props || {})) {
@@ -226,10 +246,14 @@ export async function recordEvent(env, name, path, props, sid) {
       clean[k] = v;
     }
     if (env.SHIPSITE_EVENT_VERSION && !clean.site_version_id) clean.site_version_id = env.SHIPSITE_EVENT_VERSION;
+    const eventName = String(name).slice(0, 64);
+    const id = SERVER_ONLY_EVENTS.has(eventName) ? serverEventId() : randomId("evt_");
     await env.DB.prepare("INSERT INTO shipsite_events(id,name,path,props,sid,created_at) VALUES(?,?,?,?,?,?)")
-      .bind(randomId("evt_"), String(name).slice(0, 64), String(path || "").slice(0, 300), JSON.stringify(clean), sid ? String(sid).slice(0, 128) : null, new Date().toISOString())
+      .bind(id, eventName, String(path || "").slice(0, 300), JSON.stringify(clean), sid ? String(sid).slice(0, 128) : null, new Date().toISOString())
       .run();
+    return true;
   } catch {
     /* event storage never breaks the request */
+    return false;
   }
 }
