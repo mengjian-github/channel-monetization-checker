@@ -691,15 +691,16 @@ async function handlePortal(request, env, url) {
 }
 
 export async function handlePayRequest(request, env, ctx, url) {
-  const pathname = url.pathname.replace(/\/+$/, "") || "/";
-  const session = await readSession(request, env);
+  const resolvedUrl = url instanceof URL ? url : new URL(request.url);
+  const pathname = resolvedUrl.pathname.replace(/\/+$/, "") || "/";
   try {
+    const session = await readSession(request, env);
     if (pathname === "/api/pay/status" && request.method === "GET") return await handlePayStatus(env);
     if (pathname === "/api/pay/plan" && request.method === "GET") return await handlePayPlan(request, env);
-    if (pathname === "/api/pay/checkout") return await handleCheckout(request, env, ctx, url, session);
-    if (pathname === "/api/pay/return" && request.method === "GET") return await handleReturn(request, env, ctx, url);
+    if (pathname === "/api/pay/checkout") return await handleCheckout(request, env, ctx, resolvedUrl, session);
+    if (pathname === "/api/pay/return" && request.method === "GET") return await handleReturn(request, env, ctx, resolvedUrl);
     if (pathname === "/api/pay/webhook") return await handleWebhook(request, env);
-    if (pathname === "/api/pay/portal") return await handlePortal(request, env, url);
+    if (pathname === "/api/pay/portal") return await handlePortal(request, env, resolvedUrl);
     if (pathname === "/api/pay/config" && request.method === "GET") {
       const k = keyFor(env);
       return json({ ready: Boolean(k), mode: k ? k.mode : "setup", plans: PAID_TIER_IDS });

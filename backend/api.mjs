@@ -407,7 +407,7 @@ export async function handleSiteApi(request, env, ctx) {
     }
   }
   if (path.startsWith("/api/pay/")) {
-    return handlePayRequest(request, env, ctx);
+    return handlePayRequest(request, env, ctx, url);
   }
   if (path === "/api/alerts") {
     return handleAlerts(request, env);
