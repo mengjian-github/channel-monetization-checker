@@ -216,8 +216,29 @@ export async function bumpUsage(env, subject, kind) {
   return readUsage(env, subject, kind);
 }
 
+// Events only the Worker may write. Visitor pages never send these names and
+// the events route refuses them; server rows carry an evs_ id (16 lower hex).
+const SERVER_ONLY_EVENTS = new Set([
+  "checkout_started",
+  "checkout_completed",
+  "checkout_expired",
+  "checkout_error",
+  "payment_failed",
+  "purchase",
+  "refund",
+  "paid_task",
+]);
+
+export function isServerOnlyEventName(name) {
+  return SERVER_ONLY_EVENTS.has(String(name || ""));
+}
+
+function serverEventId() {
+  return "evs_" + crypto.randomUUID().replace(/-/g, "").slice(0, 16).toLowerCase();
+}
+
 export async function recordEvent(env, name, path, props, sid) {
-  if (!env.DB) return;
+  if (!env || !env.DB) return false;
   try {
     const clean = {};
     for (const [k, v] of Object.entries(props || {})) {
@@ -226,10 +247,13 @@ export async function recordEvent(env, name, path, props, sid) {
       clean[k] = v;
     }
     if (env.SHIPSITE_EVENT_VERSION && !clean.site_version_id) clean.site_version_id = env.SHIPSITE_EVENT_VERSION;
+    const id = isServerOnlyEventName(name) ? serverEventId() : randomId("evt_");
     await env.DB.prepare("INSERT INTO shipsite_events(id,name,path,props,sid,created_at) VALUES(?,?,?,?,?,?)")
-      .bind(randomId("evt_"), String(name).slice(0, 64), String(path || "").slice(0, 300), JSON.stringify(clean), sid ? String(sid).slice(0, 128) : null, new Date().toISOString())
+      .bind(id, String(name).slice(0, 64), String(path || "").slice(0, 300), JSON.stringify(clean), sid ? String(sid).slice(0, 128) : null, new Date().toISOString())
       .run();
+    return true;
   } catch {
-    /* event storage never breaks the request */
+    /* event storage never breaks the request, but the writer reports failure */
+    return false;
   }
 }

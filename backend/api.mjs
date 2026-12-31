@@ -13,6 +13,7 @@ import {
   randomId,
 } from "./shared.mjs";
 import { handlePayRequest } from "./pay.mjs";
+import { isServerOnlyEventName } from "./shared.mjs";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -363,9 +364,11 @@ async function handleEvents(request, env) {
   if (!body || typeof body !== "object" || typeof body.name !== "string" || !body.name) {
     return json({ error: "invalid_input" }, 400);
   }
+  if (isServerOnlyEventName(body.name)) return json({ error: "server_only_event" }, 400);
   const sid = typeof body.sid === "string" ? body.sid : "";
   const props = body.props && typeof body.props === "object" ? body.props : {};
-  await recordEvent(env, body.name, typeof body.path === "string" ? body.path : "/", props, sid);
+  const stored = await recordEvent(env, body.name, typeof body.path === "string" ? body.path : "/", props, sid);
+  if (!stored) return json({ error: env.DB ? "event_not_stored" : "storage_unavailable" }, 503);
   return json({ ok: true }, 200);
 }
 
@@ -396,7 +399,7 @@ export async function handleSiteApi(request, env, ctx) {
     try {
       return await handleEvents(request, env);
     } catch {
-      return json({ ok: false }, 200);
+      return json({ error: "event_failed" }, 500);
     }
   }
   if (path === "/api/_site/contact") {
