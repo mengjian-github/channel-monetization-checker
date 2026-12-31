@@ -72,7 +72,7 @@ export default function ContactForm({ strings }: { strings: Strings }) {
           onChange={(e) => setMessage(e.target.value)}
         />
       </label>
-      <button className="pg-btn pg-btn-primary" type="submit" aria-busy={busy} disabled={busy}>
+      <button className="ss-primary" type="submit" aria-busy={busy} disabled={busy}>
         {busy ? strings.contactSending : strings.contactSubmit}
       </button>
       <p className="pg-form-status" data-shipsite-status role="status" aria-live="polite">

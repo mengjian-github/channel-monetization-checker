@@ -5,7 +5,7 @@
   "heroText": "This YouTube Monetization Checker is a calculator, not a channel lookup: it does not read your channel page, so copy four numbers from YouTube Studio → Earn (subscribers, public watch hours, Shorts views, public uploads) and type them in. A YouTube Monetization Checker result shows your status against both YouTube Partner Program tiers, the February 1, 2027 thresholds, your four numeric gaps, and a date from the growth rate you enter. Free, no sign-up, no check limit.",
   "ctas": [
     {
-      "label": "Check my channel now",
+      "label": "Check my subscribers, watch hours and uploads",
       "href": "/",
       "primary": true
     },
@@ -19,23 +19,19 @@
     {
       "id": "answer",
       "title": "What the numbers have to reach today",
-      "body": "The YouTube Partner Program has two doors: a fan funding door that opens at 500 subscribers, and an ad revenue door at 1,000. Since YouTube removed the public monetization flag in November 2023, no YouTube Monetization Checker can read a channel's status, so this one compares the numbers you paste against the published rules.",
+      "body": "The YouTube Partner Program has two doors: fan funding opens at 500 subscribers and ad revenue at 1,000. Paste your four Studio figures into the checker and it returns pass, fail or unknown for each door, today and from February 1, 2027.",
       "items": [
         {
           "title": "Fan funding tier",
-          "body": "500 subscribers, three public uploads in the last 90 days, and 3,000 watch hours in the last 12 months, or 3 million Shorts views in 90 days. It unlocks memberships, Super Thanks and Shopping."
+          "body": "500 subscribers, three public uploads in the last 90 days, and 3,000 watch hours in the last 12 months, or 3 million Shorts views in the last 90 days."
         },
         {
           "title": "Ad revenue tier",
-          "body": "1,000 subscribers and 4,000 watch hours in the last 12 months, or 10 million Shorts views in the last 90 days. Public uploads are not counted at this level."
+          "body": "1,000 subscribers and 4,000 watch hours in the last 12 months, or 10 million Shorts views in the last 90 days."
         },
         {
           "title": "Policy conditions",
           "body": "Follow YouTube's channel monetization policies, including the rules on reused and repetitive content; live where the program is open; hold no active Community Guidelines strike, which expires after 90 days; turn on two step verification; have access to advanced features; link an adsense account; and be 18 or older."
-        },
-        {
-          "title": "Where those conditions come from",
-          "body": "YouTube's own eligibility page, the channel monetization policies page and the official Shorts monetization policies page. A YouTube Monetization Checker that cited anything else would be quoting a guess; all three were checked on 30 December 2026, linked at the end of this section."
         },
         {
           "title": "Country availability",
@@ -44,18 +40,6 @@
         {
           "title": "What joining the program pays",
           "body": "Ad revenue and YouTube Premium revenue sharing on long videos and Shorts, plus the fan funding features, which only open at the lower door. An [ad revenue share](https://support.google.com/youtube/answer/12504220?hl=en) on Shorts works differently from long-form, so a YouTube Monetization Checker verdict on the Shorts path is only half the answer until you read the policies page."
-        },
-        {
-          "title": "Two conditions the checker cannot score",
-          "body": "Where you live and whether your content follows the monetization policies are things the tool cannot confirm from a number, so a green verdict never means YouTube will approve the application. The [pricing page](/pricing/) shows what the paid tracker adds on top of this check."
-        },
-        {
-          "title": "What changed since 2023",
-          "body": "YouTube used to show a monetization flag on channel pages and removed it in November 2023. The watch-hours number has never been public at all, which is why the only trustworthy reading of a channel is the one its owner copies from Studio."
-        },
-        {
-          "title": "The application is a human decision",
-          "body": "A YouTube Monetization Checker settles the numeric tiers, but YouTube still reviews the channel against its policies. A channel that clears every bar can be turned down for reused content, a policy issue or a country rule, and no arithmetic changes that."
         }
       ],
       "steps": [
@@ -65,7 +49,7 @@
         },
         {
           "title": "Copy the four figures",
-          "body": "Subscribers, watch hours for the last 12 months, Shorts views for the last 90 days, and public uploads in the last 90 days."
+          "body": "Subscribers, watch hours, Shorts views and public uploads from YouTube Studio → Earn."
         },
         {
           "title": "Paste and read the verdict",
@@ -76,7 +60,7 @@
     {
       "id": "tool",
       "title": "What the checker gives you back",
-      "body": "The YouTube Monetization Checker runs in your browser and returns one screen for both tiers, today and from February 1, 2027. Every line names the rule it applied and the date the rule was checked, so you can argue with it rather than trust it.",
+      "body": "Paste the four figures and the checker returns a verdict for each door, the gap to close, and a date from the growth rate you enter.",
       "items": [
         {
           "title": "Four numeric gaps",
@@ -91,57 +75,20 @@
           "body": "Your numbers stay in the browser tab and are not stored; refresh the page and they are gone. Only the four figures you type reach the calculation, and no account is needed to see a result."
         },
         {
-          "title": "Read every line before trusting a verdict",
-          "body": "A pass on subscribers says nothing about hours, and a pass on hours says nothing about the upload count. A line turns green only when every condition for that tier is met at the same moment."
-        },
-        {
           "title": "Unknown is an honest answer",
           "body": "When one figure is missing, the line for it reads unknown rather than fail. Fill every field and no line is left unknown."
-        },
-        {
-          "title": "A YouTube Monetization Checker reads your figures, not your future",
-          "body": "The tool scores the numbers you paste on the day you run it. If you publish a video tomorrow, the answer changes; that is a reason to check again, not a reason to distrust the arithmetic."
         },
         {
           "title": "What a paid plan would add",
           "body": "Saved channels, daily progress history and email alerts when a threshold is near. This free page keeps no state between visits. The [plans and their limits](/pricing/) are on the pricing page."
         }
       ],
-      "steps": [
-        {
-          "title": "Type your subscribers",
-          "body": "The count YouTube Studio → Earn shows today, rounded as Studio shows it."
-        },
-        {
-          "title": "Type watch hours and Shorts views",
-          "body": "Long-form watch hours for the last 12 months; qualified Shorts views for the last 90 days."
-        },
-        {
-          "title": "Type public uploads",
-          "body": "Videos you made public in the last 90 days, then read the verdict for each tier."
-        },
-        {
-          "title": "Add a growth rate if you want a date",
-          "body": "Subscribers gained per week is enough; the tool converts it into a projected date for each unmet threshold."
-        },
-        {
-          "title": "Read the gap before you act",
-          "body": "The gap is the smaller of the two paths to each door: shorten the hours path or the Shorts path, whichever leaves less to find."
-        },
-        {
-          "title": "Re-run it after you publish",
-          "body": "Nothing is stored, so paste the four refreshed figures from Studio whenever you want a new check."
-        },
-        {
-          "title": "Try it on a known channel first",
-          "body": "Paste a channel you already know the answer for before you test your own, so you can see that the arithmetic lands where Studio says it should."
-        }
-      ]
+      "steps": []
     },
     {
       "id": "cannot-read",
       "title": "What no checker can read for you",
-      "body": "Watch hours were never public data, and the monetization flag was taken out of channel pages in November 2023. That is why a YouTube Monetization Checker asks you to paste numbers instead of analyzing a link.",
+      "body": "Some facts decide eligibility but are not public, so an honest checker marks them Unknown instead of guessing.",
       "items": [
         {
           "title": "Watch hours are private",
@@ -158,65 +105,21 @@
         {
           "title": "A link is not a shortcut",
           "body": "You may paste a channel link to label the check, but the result comes from the four figures you type. A wrong number gives a wrong verdict, no YouTube Monetization Checker can spot the difference, and the link never makes the call for you."
-        },
-        {
-          "title": "Why link-based checkers disagree with each other",
-          "body": "Two sites that guess from the same channel page can return different answers, because each picks different side signals and different cut-offs. That is the shape of a guess, not a measure of your channel."
-        },
-        {
-          "title": "Member status is unknown",
-          "body": "A channel that joined the program earlier may have fallen below the threshold since; the checker cannot tell, so it scores only what you entered."
-        },
-        {
-          "title": "Country rules sit outside the numbers",
-          "body": "Where a channel is registered decides which door it needs, and no public page states that. Check the country list on YouTube's own help page before you assume the 500 subscribers door is open to you."
-        },
-        {
-          "title": "Review outcomes are not predictable",
-          "body": "No tool knows what a reviewer will decide. A YouTube Monetization Checker can say the numbers pass; it cannot say the application will."
         }
       ]
     },
     {
       "id": "two-thresholds",
       "title": "Today's bar and the February 1, 2027 bar",
-      "body": "From February 1, 2027, the ad revenue door doubles for new applicants, so a channel that passes today can fail next month. The checker scores both doors side by side, because the difference decides whether to apply now or keep building.",
+      "body": "Most thresholds stay as they are. The watch-hours bar for ad revenue doubles on February 1, 2027, so the date you apply under matters. The table sets both sets of rules side by side.",
       "items": [
-        {
-          "title": "The subscriber count stays put",
-          "body": "1,000 subscribers is still the ad revenue requirement after the change; only the view side doubles, per YouTube's announcement of August 10, 2026."
-        },
-        {
-          "title": "Fan funding is untouched",
-          "body": "The 500 subscribers tier keeps its 3,000 hours or 3 million Shorts views; the doubling applies to new ad revenue applicants alone."
-        },
         {
           "title": "Apply before the change if you can",
           "body": "Channels that enter the program before February 1, 2027 keep their place; reviews usually take about a month, so a qualifying channel has a decision to make in December and January."
         },
         {
-          "title": "Watch hours are counted over 365 days",
-          "body": "The watch-hours bar is a rolling 12-month window, so a big month in early 2026 starts leaving the count as the year turns. A channel near the line should re-paste the figure from Studio rather than remember an older number."
-        },
-        {
-          "title": "The Shorts route is the cheaper climb",
-          "body": "Qualified Shorts views are counted over 90 days rather than a year, so a small channel with one viral Short can clear the view threshold without touching long-form hours."
-        },
-        {
           "title": "The window resets, the bar does not",
           "body": "The 8,000 rather than 4,000 hours is set once and applies to new applicants from that date. Existing partners keep the door they came in through, which is why applying earlier is worth arithmetic."
-        },
-        {
-          "title": "Why February 1 matters to a small channel",
-          "body": "A channel at 900 subscribers today has until the deadline to close 100 subscribers and the whole hours gap, or to wait and need twice the hours. That is the trade the two columns make visible."
-        },
-        {
-          "title": "Everyone who already qualifies keeps qualifying",
-          "body": "YouTube has said channels already in the program stay in it. The doubled bar is for applications made from that date, so a channel that scrapes in during January is settled."
-        },
-        {
-          "title": "What a YouTube Monetization Checker shows across the date",
-          "body": "The same four figures can produce pass today and fail from February 1, 2027 on the ad revenue door alone. Reading both columns is the whole point of the comparison."
         }
       ],
       "table": {
@@ -335,7 +238,7 @@
     {
       "id": "faq",
       "title": "Questions this page leaves to the FAQ",
-      "body": "The answers below cover what the sections above do not: how often you may run the check, whether it can look at another channel, what happens after you apply, what the paid plans change, and what to do when a verdict looks wrong. Each answer stands on its own, so you can read one without the rest. If a verdict still looks wrong after you have checked the period each figure covers, the [contact page](/contact/) has the message form for sending the four numbers and the result you expected."
+      "body": "The questions visitors ask most about the checker and the rules behind it."
     }
   ],
   "faq": [
@@ -356,20 +259,12 @@
       "answer": "No. It returns eligibility, gaps and a projected date; it does not estimate ad revenue. Do not treat any date as a guarantee that YouTube will approve the application."
     },
     {
-      "question": "What counts as a public upload for the fan funding tier?",
-      "answer": "Videos you made public in the last 90 days, whatever their length. Three of them, plus 500 subscribers and either 3,000 watch hours or 3 million Shorts views, are the fan funding door."
-    },
-    {
-      "question": "Why does it show two results on the same screen?",
-      "answer": "Because the thresholds change on February 1, 2027: a channel can pass today's ad revenue test and fail the one that starts then. Seeing both tells you whether to apply now or keep building."
-    },
-    {
       "question": "What does the paid tracker add that the free checker does not?",
       "answer": "Saved channels, daily progress history and milestone email alerts. The [pricing page](/pricing/) lists the plans and their limits; the free checker itself stays uncapped."
     },
     {
       "question": "I entered numbers and the verdict looks wrong. What now?",
-      "answer": "Check the period each figure covers: watch hours for the last 12 months, Shorts views and uploads for the last 90 days. The result is only as good as the four numbers you pasted."
+      "answer": "Check the period each figure covers: watch hours for the last 12 months, Shorts views and uploads. The result is only as good as the four numbers you pasted."
     }
   ],
   "schema": {
@@ -441,26 +336,10 @@
           },
           {
             "@type": "Question",
-            "name": "What counts as a public upload for the fan funding tier?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Videos you made public in the last 90 days, whatever their length. Three of them, plus 500 subscribers and either 3,000 watch hours or 3 million Shorts views, are the fan funding door."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Why does it show two results on the same screen?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Because the thresholds change on February 1, 2027: a channel can pass today's ad revenue test and fail the one that starts then. Seeing both tells you whether to apply now or keep building."
-            }
-          },
-          {
-            "@type": "Question",
             "name": "What does the paid tracker add that the free checker does not?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Saved channels, daily progress history and milestone email alerts. The pricing page lists the plans and their limits; the free checker itself stays uncapped."
+              "text": "Saved channels, daily progress history and milestone email alerts. The [pricing page](/pricing/) lists the plans and their limits; the free checker itself stays uncapped."
             }
           },
           {
@@ -468,7 +347,7 @@
             "name": "I entered numbers and the verdict looks wrong. What now?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Check the period each figure covers: watch hours for the last 12 months, Shorts views and uploads for the last 90 days. The result is only as good as the four numbers you pasted."
+              "text": "Check the period each figure covers: watch hours for the last 12 months, Shorts views and uploads. The result is only as good as the four numbers you pasted."
             }
           }
         ]

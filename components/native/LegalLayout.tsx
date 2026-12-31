@@ -53,7 +53,7 @@ export default function LegalLayout({
         ))}
         <section className="pg-legal-end">
           <div className="cmc-inner pg-hero-narrow">
-            <a className="pg-btn pg-btn-primary" href="/">
+            <a className="ss-primary" href="/">
               Check a channel
             </a>
             <a className="pg-text-link" href="/contact/">

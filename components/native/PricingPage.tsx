@@ -6,12 +6,28 @@ import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import PricingPlans from "./PricingPlans";
 import { SectionBlock, RichText, RichFaqBlock, type RichFaq, type RichSection } from "./rich";
 
+type PricingTable = {
+  caption?: string;
+  columns: string[];
+  rows: string[][];
+};
+
 type PricingContent = {
   h1: string;
   heroText: string;
   sections: RichSection[];
   faq?: RichFaq[];
+  faqTable?: PricingTable;
 };
+
+const updatedRaw =
+  (config as { routes?: { path?: string; lastModified?: string }[] }).routes?.find((r) => r.path === "/pricing/")
+    ?.lastModified ?? "";
+const updatedDate = updatedRaw ? new Date(updatedRaw) : null;
+const updatedLabel =
+  updatedDate && !Number.isNaN(updatedDate.getTime())
+    ? updatedDate.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" })
+    : null;
 
 const c = content as unknown as PricingContent;
 
@@ -29,6 +45,11 @@ export default function PricingPage() {
           <div className="cmc-inner">
             <h1>{c.h1}</h1>
             <p className="pg-lede">{c.heroText}</p>
+            {updatedLabel ? (
+              <p className="pg-updated">
+                Last updated: <time dateTime={updatedRaw}>{updatedLabel}</time>
+              </p>
+            ) : null}
           </div>
         </section>
 
@@ -67,7 +88,42 @@ export default function PricingPage() {
           <section className="cmc-section cmc-band" id="faq">
             <div className="cmc-inner">
               <h2>Pricing questions</h2>
-              <RichFaqBlock faq={c.faq} />
+              <div className={c.faqTable ? "pricing-faq-grid" : undefined}>
+                <RichFaqBlock faq={c.faq} />
+                {c.faqTable ? (
+                  <aside className="pricing-faq-aside">
+                    <h3>Plans at a glance</h3>
+                    <div className="cmc-table-wrap">
+                      <table>
+                        <thead>
+                          <tr>
+                            {c.faqTable.columns.map((col: string, k: number) => (
+                              <th key={k} scope="col">
+                                {col}
+                              </th>
+                            ))}
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {c.faqTable.rows.map((row: string[], k: number) => (
+                            <tr key={k}>
+                              {row.map((cell: string, j: number) =>
+                                j === 0 ? (
+                                  <th key={j} scope="row">
+                                    {cell}
+                                  </th>
+                                ) : (
+                                  <td key={j}>{cell}</td>
+                                ),
+                              )}
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  </aside>
+                ) : null}
+              </div>
             </div>
           </section>
         ) : null}

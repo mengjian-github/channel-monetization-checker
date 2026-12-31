@@ -1,5 +1,5 @@
 {
-  "title": "Pricing — Check a YouTube channel every day",
+  "title": "YouTube Monetization Tracker Pricing — Check a channel every day",
   "description": "Four plans for watching a channel's progress toward 1,000 subscribers and 8,000 watch hours. Daily checks, history, and email alerts. Cancel anytime.",
   "h1": "Pricing for a YouTube monetization tracker",
   "heroText": "Every plan runs the same check on a channel's public numbers: the subscriber count, the public uploads, and how far the channel is from the two Partner Program thresholds. Plans differ in how many channels you watch, how far back the history goes, and how many email alerts you get.",
@@ -201,6 +201,35 @@
           }
         ]
       }
+    ]
+  },
+  "faqTable": {
+    "caption": "Billing at a glance: what each plan costs and what it checks.",
+    "columns": [
+      "Plan",
+      "Monthly",
+      "Yearly",
+      "What it checks"
+    ],
+    "rows": [
+      [
+        "Free",
+        "$0",
+        "$0",
+        "The checker, no account needed"
+      ],
+      [
+        "Tracker",
+        "$4.99",
+        "$39",
+        "10 saved channels checked daily, 365 days of history"
+      ],
+      [
+        "Pro",
+        "$12.99",
+        "$129",
+        "50 saved channels, 1,095 days of history, CSV export"
+      ]
     ]
   }
 }
