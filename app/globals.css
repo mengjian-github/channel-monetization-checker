@@ -319,19 +319,23 @@ a.ss-secondary { background: var(--surface); }
 .contact-status { margin: 0; font-size: 15px; font-weight: 600; min-height: 24px; }
 .contact-status[data-state="error"] { color: #8A1B12; }
 
-/* ---- One content edge: every shell block uses the layout kit's container geometry ---- */
-.cmc-inner, .home-hero-inner, .site-header-inner, .site-footer-inner {
+/* ---- One content edge ----
+   The kit already places every child of main on the feature line (room width, inside the gutter),
+   so a container inside main fills its parent. Only the chrome (header/footer) is outside main
+   and takes the feature container geometry itself. */
+.site-header-inner, .site-footer-inner {
   box-sizing: border-box;
   inline-size: min(var(--ss-feature), 100% - 2 * var(--ss-gutter));
   max-inline-size: none;
   margin-inline: auto;
   padding-inline: 0;
 }
-.cmc-closing {
+main .cmc-inner, main .home-hero-inner, main .cmc-closing, main .cmc-closing-inner {
   box-sizing: border-box;
-  inline-size: min(var(--ss-feature), 100% - 2 * var(--ss-gutter));
+  inline-size: 100%;
   max-inline-size: none;
-  margin-inline: auto;
+  margin-inline: 0;
+  padding-inline: 0;
 }
 .cmc-closing-inner { box-sizing: border-box; max-inline-size: none; margin-inline: 0; padding-inline: 0; padding-block: 28px; }
 .ss-skip {
