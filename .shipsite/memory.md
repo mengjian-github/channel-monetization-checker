@@ -23,4 +23,4 @@ _(none yet)_
 _(none yet)_
 
 ## Lessons
-_(none yet)_
+- 2026-12-31 · Production event delivery: channel-monetization-checker Worker (account operator) has D1 DB binding fefd2db6… for shipsite_events; preview uses 3d8eb4b4…; client page_view rows are evt_ ids, server-only events (checkout_ — why: Verified with check_site_setup(databaseMap) and Cloudflare API Worker settings; ensures later runs do not infer a missing binding or schema defect. (from run_0d5c6540-e6c)
