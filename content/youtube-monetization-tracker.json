@@ -1,0 +1,307 @@
+{
+  "title": "YouTube Monetization Tracker: Log Subscribers, Watch Hours & Shorts Weekly",
+  "description": "Log subscribers, 365-day watch hours, 90-day Shorts views and public uploads week by week. Copy the weekly log and watch the gap to YouTube monetization change.",
+  "h1": "YouTube Monetization Tracker",
+  "heroText": "Log subscribers, watch hours and Shorts views week by week, copy the table, and watch the gap to YouTube monetization change. Each week's gap is scored against the same three doors as the [YouTube monetization checker](/) and can be sent there for the full calculation.",
+  "ctas": [
+    {
+      "label": "Open the checker with this week's numbers",
+      "href": "/#check",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "tracker",
+      "title": "The tracker: this week's four numbers",
+      "body": "Open YouTube Studio → Earn and read four figures: subscribers, public uploads in the last 90 days, public watch hours in the last 365 days, and public Shorts views in the last 90 days. Type this week's four numbers into the tracker below.\n\nThe gap updates as you type. It shows, for each of the three doors YouTube sets — fan funding at 500 subscribers, ad revenue at 1,000 subscribers on 4,000 hours, and ad revenue from 1 February 2027 on 8,000 hours — how far this week sits from the requirement, whichever of watch hours or Shorts views is closer.\n\nNothing is uploaded: the numbers stay in this browser. Send them to the checker on the home page with one click when you want the date estimate.",
+      "items": [
+        {
+          "title": "Four inputs, three doors",
+          "body": "One row of inputs scores fan funding, ad revenue today and ad revenue from 1 February 2027 at once, with the smaller gap of watch hours or Shorts views."
+        },
+        {
+          "title": "Editable, not a promise",
+          "body": "Every figure is yours to change. The gap is arithmetic against published thresholds, and YouTube still reviews a channel separately."
+        },
+        {
+          "title": "Saved in this browser",
+          "body": "The log lives in local storage on this device. Clearing browser data clears it — use the copy button to keep a copy elsewhere."
+        }
+      ]
+    },
+    {
+      "id": "weekly-log",
+      "title": "Copy the weekly log: one row per week",
+      "body": "A weekly log turns a vague sense of progress into rows you can compare, which is the job of a YouTube monetization progress tracker. Record the date the week ends and the four Studio figures as they stood that day, one row per week; this simple YouTube channel tracker lives in one sheet. Record the date the week ends and the four Studio figures as they stood that day, one row per week. The editable table below does the same job, and its Copy log button puts tab-separated columns on your clipboard for Google Sheets, Excel or a note.\n\nOne row per week is enough to track YouTube monetization progress weekly. More frequent rows add noise — Studio's own windows move daily, so a Tuesday and a Friday reading can disagree without anything changing — and monthly rows hide the week a number goes backwards. Pick a day, Sunday evening works, and keep the four columns together.",
+      "table": {
+        "columns": [
+          "Column",
+          "What goes in it",
+          "Example"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Week ending",
+              "The date the figures were read, oldest first.",
+              "2027-03-08"
+            ]
+          },
+          {
+            "cells": [
+              "Subscribers",
+              "Public subscriber count from Studio → Earn. This one never expires.",
+              "803"
+            ]
+          },
+          {
+            "cells": [
+              "Public uploads (90 days)",
+              "Videos and Shorts published in the last 90 days.",
+              "3"
+            ]
+          },
+          {
+            "cells": [
+              "Watch hours (365 days)",
+              "Public watch hours in the last 365 days.",
+              "2,402"
+            ]
+          },
+          {
+            "cells": [
+              "Shorts views (90 days)",
+              "Public Shorts views in the last 90 days.",
+              "705,000"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "worked-example",
+      "title": "Worked example: 780 subscribers, then five more weeks",
+      "body": "A channel starts the log at 780 subscribers, 2 public uploads in 90 days, 2,180 watch hours in 365 days and 640,000 Shorts views in 90 days. It publishes about once a week, and here are the six rows.\n\nAt the first row the gap to fan funding is 220 subscribers, one more public upload and 820 watch hours (or 2.36M Shorts views). Five rows later, subscribers are 921, uploads cleared the three-upload bar, and the watch-hour gap is down to 95 hours.\n\nNotice week four: watch hours fell by 56 while the channel published as usual. One strong week from a year earlier had just left the 365-day window. The log shows that as a step back, not a failure.",
+      "table": {
+        "columns": [
+          "Week ending",
+          "Subscribers",
+          "Uploads (90 d)",
+          "Watch hours (365 d)",
+          "Shorts views (90 d)",
+          "Gap to fan funding"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "2027-03-01",
+              "780",
+              "2",
+              "2,180",
+              "640,000",
+              "220 subs · 1 upload · 820 h or 2.36M Shorts"
+            ]
+          },
+          {
+            "cells": [
+              "2027-03-08",
+              "803",
+              "3",
+              "2,402",
+              "705,000",
+              "197 subs · 598 h or 2.30M Shorts"
+            ]
+          },
+          {
+            "cells": [
+              "2027-03-15",
+              "829",
+              "4",
+              "2,557",
+              "742,000",
+              "171 subs · 443 h or 2.26M Shorts"
+            ]
+          },
+          {
+            "cells": [
+              "2027-03-22",
+              "861",
+              "4",
+              "2,501",
+              "731,000",
+              "139 subs · 499 h or 2.27M Shorts"
+            ]
+          },
+          {
+            "cells": [
+              "2027-03-29",
+              "894",
+              "5",
+              "2,690",
+              "812,000",
+              "106 subs · 310 h or 2.19M Shorts"
+            ]
+          },
+          {
+            "cells": [
+              "2027-04-05",
+              "921",
+              "5",
+              "2,905",
+              "866,000",
+              "79 subs · 95 h or 2.13M Shorts"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "rolling-windows",
+      "title": "Rolling windows: the 365-day watch hours and 90-day Shorts queues",
+      "body": "YouTube does not keep a lifetime total. Each figure sits in a queue with a fixed length: every day a new day joins at the front while the day that is now too old drops off the back.\n\nWatch hours: each day adds yesterday's public watch time and removes the watch time from 366 days ago. The figure you log is the sum of the last 365 daily buckets, not a running tally since launch.\n\nShorts views: the same queue with a 90-day length. Day 91 drops out as today's views come in. Public uploads use a 90-day count of published videos and Shorts, so an upload leaves the count 90 days after it goes live.\n\nThat has three consequences for a weekly log: the window can fall when a strong old day drops out; a viral Shorts week disappears from the Shorts window thirteen weeks later; and deleting a video or making it private removes its hours and views from the window at once.",
+      "table": {
+        "columns": [
+          "Figure",
+          "Window",
+          "What leaves the total this week",
+          "What it means for the log"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Watch hours",
+              "365 days",
+              "Watch time from the same week one year ago",
+              "A rising week can still show a lower total if last year's week was stronger"
+            ]
+          },
+          {
+            "cells": [
+              "Shorts views",
+              "90 days",
+              "Shorts views from 13 weeks ago",
+              "A viral Shorts week shows in the log for exactly 13 rows"
+            ]
+          },
+          {
+            "cells": [
+              "Public uploads",
+              "90 days",
+              "Videos and Shorts published 90 days ago",
+              "You have to keep publishing; three old uploads expire quietly"
+            ]
+          },
+          {
+            "cells": [
+              "Subscribers",
+              "No window",
+              "Nothing drops out",
+              "It moves only with gains and losses"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "backwards-week",
+      "title": "When a week goes backwards",
+      "body": "A number going down is normal inside a rolling window, and the log is most useful in exactly those weeks. Before changing anything, check which number moved and why.",
+      "items": [
+        {
+          "title": "Hours fell, uploads steady",
+          "body": "An old strong week left the 365-day window. Compare with the row 52 weeks earlier; if that week was bigger, the drop is the window, not your channel."
+        },
+        {
+          "title": "Shorts views fell around 13 weeks after a spike",
+          "body": "The viral week expired from the 90-day window. The rest of the queue is what remains; a new Shorts week replaces it."
+        },
+        {
+          "title": "Uploads fell below three",
+          "body": "A video passed 90 days old. The count is live, so the fix is publishing a new public upload, not editing an old one."
+        },
+        {
+          "title": "Subscribers went down while everything else stayed flat",
+          "body": "That is real churn or a channel change YouTube applied. Record the reason in a note beside the row in your copy."
+        }
+      ]
+    },
+    {
+      "id": "studio-source",
+      "title": "Where each number comes from in Studio → Earn",
+      "body": "YouTube Studio → Earn shows the eligibility card for the YouTube Partner Program, and that card lists the exact figures YouTube checks: subscribers, public watch hours in the last 365 days, public Shorts views in the last 90 days, and for fan funding, public uploads in the last 90 days. Read all four from that one card so every row of the log uses the same definition.\n\nAnalytics can cross-check them: watch time by video in Analytics → Content, Shorts views in Analytics → Content filtered to Shorts, subscribers in Analytics → Audience. Where two screens disagree, trust Studio → Earn — it is the one that decides eligibility.\n\nThe log is a copy of these figures, not a replacement. Read them at the same time each week, and if the card shows a review note or an ineligibility notice, read it before concluding anything from the gap.",
+      "table": {
+        "columns": [
+          "Figure",
+          "Where to read it",
+          "Window",
+          "Note"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Subscribers",
+              "Studio → Earn eligibility card; Analytics → Audience",
+              "None",
+              "Public subscribers; losses subtract immediately"
+            ]
+          },
+          {
+            "cells": [
+              "Public uploads",
+              "Studio → Earn eligibility card",
+              "90 days",
+              "Public videos and Shorts only"
+            ]
+          },
+          {
+            "cells": [
+              "Public watch hours",
+              "Studio → Earn eligibility card; Analytics → Content",
+              "365 days",
+              "Long-form watch time; Shorts watch time is not counted here"
+            ]
+          },
+          {
+            "cells": [
+              "Public Shorts views",
+              "Studio → Earn eligibility card; Analytics → Content (Shorts)",
+              "90 days",
+              "Valid public views on Shorts"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is this YouTube channel tracker free?",
+      "a": "Yes. The tracker and the weekly log run in your browser with no login, and the [YouTube monetization checker](/) scores all three doors for free."
+    },
+    {
+      "q": "How is this different from checking on the home page?",
+      "a": "The home checker scores this week's gap in one shot and estimates a date from your weekly subscriber growth. The tracker keeps one row per week so you can see whether the gap is closing. Send the four figures there whenever you want the full calculation."
+    },
+    {
+      "q": "Does the tracker save my numbers?",
+      "a": "They stay in this browser's local storage on this device and nothing is sent to a server. Clearing browser data clears the log, so copy it first."
+    },
+    {
+      "q": "Which window do watch hours use?",
+      "a": "365 days, rolling daily. Studio → Earn labels it public watch hours in the last 365 days; the Shorts views and uploads windows are 90 days."
+    },
+    {
+      "q": "Why did my watch hours drop this week?",
+      "a": "Usually because a strong day left the 365-day window. Compare the row with the week one year earlier; see 'When a week goes backwards' above."
+    },
+    {
+      "q": "Does meeting the numbers guarantee monetization?",
+      "a": "No. The thresholds are the first step; YouTube still reviews the channel for policy, originality and country availability."
+    },
+    {
+      "q": "Can I log more than one channel?",
+      "a": "The free log holds one channel at a time in this browser. Copy the log before starting another channel, or keep one sheet of rows per channel."
+    }
+  ]
+}

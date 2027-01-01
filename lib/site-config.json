@@ -218,12 +218,27 @@
       "navLabel": "How to check a channel",
       "lastModified": "2026-12-31",
       "canonical": "/how-to-check-if-a-youtube-channel-is-monetized/"
+    },
+    {
+      "path": "/youtube-monetization-tracker/",
+      "contentKey": "youtube-monetization-tracker",
+      "role": "guide",
+      "title": "YouTube Monetization Tracker: Log Subscribers, Watch Hours & Shorts Weekly",
+      "description": "Log subscribers, 365-day watch hours, 90-day Shorts views and public uploads week by week. Copy the weekly log and watch the gap to YouTube monetization change.",
+      "index": true,
+      "navLabel": "Weekly tracker",
+      "lastModified": "2027-01-05",
+      "canonical": "/youtube-monetization-tracker/"
     }
   ],
   "nav": [
     {
       "label": "Monetization Checker",
       "href": "/"
+    },
+    {
+      "label": "Weekly tracker",
+      "href": "/youtube-monetization-tracker/"
     },
     {
       "label": "How to check a channel",
@@ -1582,6 +1597,10 @@
         {
           "label": "Monetization Checker",
           "href": "/"
+        },
+        {
+          "label": "Weekly tracker",
+          "href": "/youtube-monetization-tracker/"
         },
         {
           "label": "How to check a channel",

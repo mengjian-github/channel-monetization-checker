@@ -107,11 +107,13 @@ export function SectionBlock({
   tone = "band",
   headingLevel = 2,
   faq,
+  children,
 }: {
   section: RichSection;
   tone?: "band" | "white" | "yellow";
   headingLevel?: 2 | 3;
   faq?: RichFaq[];
+  children?: React.ReactNode;
 }) {
   const cls =
     tone === "white"
@@ -127,6 +129,7 @@ export function SectionBlock({
         <div className="cmc-prose">
           <RichText text={section.body} />
         </div>
+        {children}
         {section.items?.length ? (
           <ul className="cmc-items">
             {section.items.map((it, i) => (

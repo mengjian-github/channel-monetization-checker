@@ -78,7 +78,11 @@
           "title": "Shorts views in the last 90 days",
           "body": "Views on your Shorts in the trailing 90 days. Unit: views. This is the alternate route to a level rather than a requirement in its own right."
         }
-      ]
+      ],
+      "cta": {
+        "label": "Track the four numbers week by week",
+        "href": "/youtube-monetization-tracker/"
+      }
     },
     {
       "id": "cleared-threshold",

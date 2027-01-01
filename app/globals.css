@@ -349,3 +349,13 @@ main > .pg-legal-end {
 @media (max-width: 860px) {
   .cmc-inner, .home-hero-inner, .site-header-inner, .site-footer-inner { padding-inline: 0; }
 }
+
+/* ---- Weekly monetization tracker ---- */
+.wt-tool { padding: 20px 22px 18px; }
+.wt-table th, .wt-table td { text-align: left; padding: 8px 10px; vertical-align: top; }
+.wt-table input.wt-cell { width: 100%; min-width: 84px; padding: 8px 10px; border: 2px solid var(--line); border-radius: var(--radius-sm); background: var(--surface); font: 16px var(--body); color: var(--text); }
+.wt-table input.wt-cell[type="date"] { min-width: 128px; }
+.wt-gap { font-size: 14px; line-height: 1.45; min-width: 180px; font-variant-numeric: tabular-nums; }
+.wt-remove { min-height: 40px; padding: 0 12px; font-size: 14px; }
+.wt-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; align-items: center; }
+.wt-note { font-size: 15px; color: #4C4940; margin: 0; }
