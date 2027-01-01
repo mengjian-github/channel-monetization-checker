@@ -9,6 +9,7 @@ import ContactPage from "./ContactPage";
 import CookiesPage from "./CookiesPage";
 import PricingPage from "./PricingPage";
 import GuidePage from "./GuidePage";
+import RequirementsChecklistPage from "./RequirementsChecklist";
 import YoutubeTrackerPage from "./YoutubeTrackerPage";
 import PrivacyPage from "./PrivacyPage";
 import RefundPage from "./RefundPage";
@@ -30,6 +31,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/cookies/": CookiesPage,
   "/pricing/": PricingPage,
   "/how-to-check-if-a-youtube-channel-is-monetized/": GuidePage,
+  "/youtube-monetization-requirements/": RequirementsChecklistPage,
   "/youtube-monetization-tracker/": YoutubeTrackerPage,
   "/privacy/": PrivacyPage,
   "/refund/": RefundPage,
