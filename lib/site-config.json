@@ -220,6 +220,17 @@
       "canonical": "/how-to-check-if-a-youtube-channel-is-monetized/"
     },
     {
+      "path": "/youtube-monetization-requirements/",
+      "contentKey": "youtube-monetization-requirements",
+      "role": "guide",
+      "title": "YouTube Monetization Requirements: Current Rules and 1 February 2027 Thresholds",
+      "description": "YouTube monetization requirements in one editable checklist: subscribers, 90-day uploads, 365-day watch hours and 90-day Shorts views, current and from 1 February 2027.",
+      "index": true,
+      "navLabel": "Requirements",
+      "lastModified": "2027-01-02",
+      "canonical": "/youtube-monetization-requirements/"
+    },
+    {
       "path": "/youtube-monetization-tracker/",
       "contentKey": "youtube-monetization-tracker",
       "role": "guide",
